@@ -68,8 +68,11 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:0}
 .seg button.on[data-v="Replied"]{background:var(--ok);border-color:var(--ok);color:#fff}
 .seg button.on[data-v="Skip"]{background:var(--muted);border-color:var(--muted);color:#fff}
 .seg button.on[data-v^="Escalated"]{background:var(--hot);border-color:var(--hot);color:#fff}
+.seg button.on[data-v="Edited review"]{background:var(--warn);border-color:var(--warn);color:#fff}
+.tag.ed{color:#fff;background:var(--warn);border-color:var(--warn);font-weight:700}
 .card.fin .who,.card.fin .came,.card.fin .rtext{opacity:.55}
 .card.fin .came{text-decoration:line-through}
+.ednote{color:var(--warn);font-size:14px;font-weight:600;margin-top:6px}
 .nodraft{color:var(--hot);font-size:14px;font-weight:600;margin-top:6px}
 .foot{color:var(--muted);font-size:13px;margin-top:10px}
 .stale{color:var(--warn);font-weight:650}
@@ -106,6 +109,9 @@ const CLIENTS=[
 const ALIAS={bellabru:"bella_bru",bellabrucafe:"bella_bru",eastlawn:"east_lawn",sactomofo:"sactomofo",rhr:"rhr",remarkablehomeremodeling:"rhr",remarkable:"rhr"};
 const keyOf=c=>{const k=String(c||"").toLowerCase().replace(/[^a-z0-9]/g,"");return ALIAS[k]||null};
 const STATUSES=["Replied","Skip","Escalated to Jack"];
+const RSTATUSES=["Replied","Skip","Escalated to Jack","Edited review"];
+const LABEL={"Escalated to Jack":"Escalated to Joe"}; // display only; stored value stays "Escalated to Jack"
+const lbl=v=>LABEL[v]||v;
 const K="hypx-social-v1",PK="hypx-social-pending",SK="hypx-social-show",TK="jack-todo-token"; // TK is shared with the to-do page (same origin)
 const API="https://api.github.com/repos/hyperpixelca/hypx-todo/contents/social-state.json";
 const RAW="https://raw.githubusercontent.com/hyperpixelca/hypx-todo/state/social-state.json";
@@ -189,9 +195,25 @@ function items(){ // normalized lists
  for(const it of ((DATA.social&&DATA.social.items)||[])){if(!it||!it.id)continue;out.social.push(Object.assign({kind:"social"},it))}
  for(const it of ((DATA.reviews&&DATA.reviews.items)||[])){if(!it||!it.id)continue;out.reviews.push(Object.assign({kind:"review"},it))}
  return out}
-function statusOf(it){const s=cur(it.id,"status");return s===undefined?(it.status||""):s}
+// Edited review (V1.1): Reviews Bot marks a review the customer changed after we replied with "edited": true
+// (also accepts "edited_review": true or "status": "edited_review"). The item is always open and shows the
+// EDITED REVIEW badge while the bot flags it, even if it was marked Replied or Skip earlier.
+// Edited review marker set by Reviews Bot: "edited": true (Jesse Charlton and Julie Reardon, 21e4a8e).
+function editedByBot(it){if(it.kind!=="review")return false;
+ return it.edited===true||it.edited_review===true||slug(it.status)==="edited_review"}
+function isEdited(it){if(it.kind!=="review")return false;
+ const st=S.items[it.id]||{};
+ if(editedByBot(it))return true;
+ const closedAt=Math.max(st.done&&st.done.v===true?ts(st.done.at):0,st.status&&(st.status.v==="Replied"||st.status.v==="Skip")?ts(st.status.at):0);
+ if(st.status&&st.status.v==="Edited review")return closedAt<=ts(st.status.at);
+ return false}
+const RMAP={needs_reply:"",replied:"Replied",skip:"Skip",escalated:"Escalated to Jack"};
+function statusOf(it){const s=cur(it.id,"status");if(s!==undefined)return s;
+ if(it.kind!=="review")return it.status||"";
+ const k=slug(it.status);if(k in RMAP)return RMAP[k];return k==="edited_review"?"":(it.status||"")}
+function effStatus(it){const s=statusOf(it);return isEdited(it)&&s!=="Escalated to Jack"?"Edited review":s}
 function isEsc(it){const s=cur(it.id,"status");if(s===undefined)return it.escalated===true||it.status==="Escalated to Jack";return s==="Escalated to Jack"}
-function isFin(it){if(it.kind==="social")return cur(it.id,"done")===true;const s=statusOf(it);return s==="Replied"||s==="Skip"||cur(it.id,"done")===true}
+function isFin(it){if(isEdited(it))return false;if(it.kind==="social")return cur(it.id,"done")===true;const s=statusOf(it);return s==="Replied"||s==="Skip"||cur(it.id,"done")===true}
 
 // ---------- render ----------
 function tagsFor(it){const t=[];if(it.example)t.push('<span class="tag ex">EXAMPLE</span>');return t.join(" ")}
@@ -201,8 +223,8 @@ function replyBox(it){const v=cur(it.id,"reply"),val=v===undefined?(it.suggested
  <div class="row2"><button class="btn" data-copy="${esc(it.id)}">Copy reply</button>${safeUrl(it.link)?`<a class="btn" style="text-decoration:none" href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener">Open ${it.kind==="review"?"review":"thread"}</a>`:""}<span class="d">Copy only - nothing is sent from this page.</span></div>`}
 function notesBox(it,label){const v=cur(it.id,"notes"),val=v===undefined?(it.notes||""):v;
  return `<label class="f" for="n-${esc(it.id)}">${label}</label><textarea class="notes" id="n-${esc(it.id)}" data-f="notes" data-id="${esc(it.id)}" placeholder="Optional">${esc(val)}</textarea>`}
-function statusSeg(it){const s=statusOf(it);
- return `<div class="seg" role="group" aria-label="Status">${STATUSES.map(x=>`<button data-st="${esc(it.id)}" data-v="${x}" class="${s===x?"on":""}">${x}</button>`).join("")}</div>`}
+function statusSeg(it,list){const s=effStatus(it);
+ return `<div class="seg" role="group" aria-label="Status">${(list||STATUSES).map(x=>`<button data-st="${esc(it.id)}" data-v="${x}" class="${s===x?"on":""}">${lbl(x)}</button>`).join("")}</div>`}
 function stars(n){n=Math.max(0,Math.min(5,Math.round(+n||0)));return `<span class="stars${n<=2?" low":""}" aria-label="${n} stars">${"★".repeat(n)}${"☆".repeat(5-n)}</span>`}
 function card(it,inEsc){
  const c=clientOf(it),fin=isFin(it);
@@ -212,17 +234,18 @@ function card(it,inEsc){
   <div class="line1">${inEsc&&c?`<span class="tag cl">${esc(c.short)}</span>`:""}<span class="tag">${esc(it.platform||"")}</span><span class="who">${esc(it.from||"")}</span><span class="tag ${pc}">${pl}</span>${tagsFor(it)}</div>
   <p class="came">${esc(it.summary||"")}</p>
   <div class="d">${it.received_at?when(it.received_at):""}${it.post?` &middot; Post: ${esc(it.post)}`:""}</div></div></div>
-  ${inEsc?`<div class="nodraft">Escalated - no draft until Jack weighs in.</div>`:replyBox(it)}
+  ${inEsc?`<div class="nodraft">Escalated - no draft until Joe weighs in.</div>`:replyBox(it)}
   ${notesBox(it,"Notes (optional)")}</div>`}
  // review
  const lowStars=+it.stars<=2;
  return `<div class="card${fin?" fin":""}"><div class="main">
-  <div class="line1">${inEsc&&c?`<span class="tag cl">${esc(c.short)}</span>`:""}${stars(it.stars)}<span class="tag">${esc(it.platform||"")}</span>${it.location?`<span class="tag">${esc(it.location)}</span>`:""}<span class="who">${esc(it.reviewer||"")}</span>${tagsFor(it)}${inEsc&&it.escalation_reason?`<span class="tag need">${esc(it.escalation_reason)}</span>`:""}</div>
+  <div class="line1">${inEsc&&c?`<span class="tag cl">${esc(c.short)}</span>`:""}${stars(it.stars)}<span class="tag">${esc(it.platform||"")}</span>${it.location?`<span class="tag">${esc(it.location)}</span>`:""}<span class="who">${esc(it.reviewer||"")}</span>${tagsFor(it)}${isEdited(it)?`<span class="tag ed">EDITED REVIEW</span>`:""}${inEsc&&it.escalation_reason?`<span class="tag need">${esc(it.escalation_reason)}</span>`:""}</div>
   ${it.review_text?`<div class="rtext">&ldquo;${esc(it.review_text)}&rdquo;</div>`:""}
+  ${isEdited(it)?`<div class="ednote">The customer edited this review after we replied.${it.previous_review_text?` Earlier review: &ldquo;${esc(it.previous_review_text)}&rdquo;`:""}${it.our_reply_text?` Our reply: &ldquo;${esc(it.our_reply_text)}&rdquo;`:""} "${inEsc?"Joe weighs in first.":"Check the draft still fits."}</div>`:""}
   <div class="d">${esc(it.date||"")}${safeUrl(it.link)?` &middot; <span class="lk"><a href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener">Open review</a></span>`:""}</div></div>
-  ${inEsc?`<div class="nodraft">Escalated - no draft until Jack weighs in.</div>`:replyBox(it)}
-  <label class="f">Status</label>${statusSeg(it)}
-  ${notesBox(it,inEsc?"Jack's direction / notes for the bot":"Notes for the bot")}</div>`}
+  ${inEsc?`<div class="nodraft">Escalated - no draft until Joe weighs in.</div>`:replyBox(it)}
+  <label class="f">Status</label>${statusSeg(it,RSTATUSES)}
+  ${notesBox(it,inEsc?"Joe's direction / notes for the bot":"Notes for the bot")}</div>`}
 function group(c,list,inEsc){const open=list.filter(i=>!isFin(i)).length;
  const shown=showDone?list:list.filter(i=>!isFin(i)||kept.has(i.id));
  const lg=`<span class="logo" style="--lb:${c.brand.logoBg}"><img src="${c.brand.logo}" alt="${esc(c.short)} logo" style="height:${c.brand.h}px"></span>`;
@@ -242,7 +265,7 @@ function render(){deferRender=false;
  let h="";
  // escalated
  const escShown=showDone?esc_:esc_.filter(i=>!isFin(i)||kept.has(i.id));
- h+=`<section class="panel esc"><h2>Escalated - waiting on Jack</h2><p class="meta">Negative, legal, medical or safety items. No draft until Jack weighs in. Write the direction in the box, then mark Replied or Skip when it is handled.</p>
+ h+=`<section class="panel esc"><h2>Escalated - waiting on Joe</h2><p class="meta">Negative, legal, medical or safety items. No draft until Joe weighs in. Write the direction in the box, then mark Replied or Skip when it is handled.</p>
  ${escShown.length?escShown.map(i=>card(i,true)).join(""):`<div class="empty">Nothing escalated today.</div>`}</section>`;
  const sec=(title,k,list,inEsc)=>`<section class="panel"><h2>${title}</h2>${secMeta(DATA[k],k)}${CLIENTS.map(c=>group(c,list.filter(i=>keyOf(i.client)===c.key),false)).join("")}${list.some(i=>!keyOf(i.client))?`<div class="empty">Some items have an unknown client and are not shown. Check the data file.</div>`:""}</section>`;
  h+=sec("Social Inbox","social",soc);
@@ -261,7 +284,9 @@ let inT=null;
 document.addEventListener("input",e=>{const t=e.target;if(t.tagName==="TEXTAREA"&&t.dataset.f){clearTimeout(inT);inT=setTimeout(()=>set(t.dataset.id,t.dataset.f,t.value,true),900)}});
 document.addEventListener("focusout",e=>{if(deferRender&&e.target.tagName==="TEXTAREA")setTimeout(()=>{if(document.activeElement.tagName!=="TEXTAREA")render()},50)});
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
- if(d.st){const id=d.st;set(id,"status",cur(id,"status")===d.v?"":d.v)}
+ if(d.st){const id=d.st,b=d.v;const it=[...items().social,...items().reviews].find(x=>x.id===id);
+  const eff=it?effStatus(it):cur(id,"status");
+  set(id,"status",eff===b?"":b)}
  else if(d.copy){const ta=document.getElementById("r-"+d.copy);if(!ta)return;const done=()=>{b.textContent="Copied";b.classList.add("copied");setTimeout(()=>{b.textContent="Copy reply";b.classList.remove("copied")},1500)};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ta.value).then(done,()=>{ta.select();document.execCommand("copy");done()});else{ta.select();document.execCommand("copy");done()}}});
 $("toggleDone").onclick=()=>{showDone=!showDone;localStorage.setItem(SK,showDone?"1":"0");render()};

@@ -58,7 +58,7 @@ The `state` branch file `social-state.json` is separate from the to-do list's `s
 | `suggested_reply` | string | default text for the editable reply box. `""` for FYI items |
 | `notes` | string, optional | default text for the notes box |
 | `example` | bool, optional | `true` shows an EXAMPLE badge |
-| `escalated` | bool, optional | `true` moves the item to the red "Escalated - waiting on Jack" section (no reply box) |
+| `escalated` | bool, optional | `true` moves the item to the red "Escalated - waiting on Joe" section (no reply box) |
 
 Done is the checkbox on the page (state field `done`).
 
@@ -76,12 +76,13 @@ Done is the checkbox on the page (state field `done`).
 | `link` | string | https link to the review |
 | `review_text` | string, optional | short excerpt of the review |
 | `draft_response` | string | default text for the editable box. Use `""` when `escalated` is true |
-| `escalated` | bool | `true` for negative, legal, medical or safety reviews. Shown in the red section at the top with no draft and a "Jack's direction / notes for the bot" box |
+| `escalated` | bool | `true` for negative, legal, medical or safety reviews. Shown in the red section at the top with no draft and a "Joe's direction / notes for the bot" box |
 | `escalation_reason` | string, optional | e.g. `Negative`, `Legal`, `Medical`, `Safety` |
 | `notes` | string, optional | default text for the notes box |
 | `example` | bool, optional | `true` shows an EXAMPLE badge |
+| `edited` | bool, optional | **Edited review.** `true` when the customer edited their review after we had already replied (Reviews Bot set this on Jesse Charlton and Julie Reardon, commit `21e4a8e`). The page shows an amber "EDITED REVIEW" badge and keeps the item open, even if the saved state has it as Replied or Skip. The page also accepts `"edited_review": true` or `"status": "edited_review"` as the same flag |
 
-Status buttons on the page: `Replied`, `Skip`, `Escalated to Jack` (state field `status`). Pressing `Escalated to Jack` on any review moves it to the red section live. Pressing the active button again clears it.
+Status buttons on the page (reviews): `Replied`, `Skip`, `Escalated to Joe`, `Edited review`. The escalation button is labeled "Escalated to Joe" on the page, but its stored state value is still `"Escalated to Jack"` so existing data and bot logic keep working. The state field is `status`. Pressing `Escalated to Joe` on any review moves it to the red section live. Pressing the active button again clears it.
 
 ## State the bots read back (`social-state.json`, `state` branch)
 
@@ -99,7 +100,7 @@ Status buttons on the page: `Replied`, `Skip`, `Escalated to Jack` (state field 
 ```
 
 - Each field is `{v, at}`; `at` is a UTC timestamp and the latest `at` wins.
-- `done.v` is `true` or `false`. `status.v` is `"Replied"`, `"Skip"`, `"Escalated to Jack"` or `""` (cleared). `reply.v` and `notes.v` are strings (a cleared box is `""`).
+- `done.v` is `true` or `false`. `status.v` is `"Replied"`, `"Skip"`, `"Escalated to Jack"` (shown on the page as "Escalated to Joe"), `"Edited review"` (set only if someone presses the Edited review button) or `""` (cleared). `reply.v` and `notes.v` are strings (a cleared box is `""`).
 - A field is absent until someone touches it. Edited replies and notes are saved even when the item is not checked off.
 
 Read it with `tools/read_social_state.sh` (full JSON), `tools/read_social_state.sh summary` (tab-separated), or `tools/read_social_state.sh completed` (ids to drop). Without gh: `curl https://raw.githubusercontent.com/hyperpixelca/hypx-todo/state/social-state.json` (may lag a few minutes behind the API).
@@ -107,11 +108,11 @@ Read it with `tools/read_social_state.sh` (full JSON), `tools/read_social_state.
 ### Daily rebuild rule for both bots (before writing the next day's file)
 
 1. Read the state.
-2. **Drop** every item whose id is "completed": social `done.v == true`; review `status.v` is `Replied` or `Skip` (or `done.v == true`). Do not re-add it, even if it is still the newest item on the platform.
+2. **Drop** every item whose id is "completed": social `done.v == true`; review `status.v` is `Replied` or `Skip` (or `done.v == true`). Do not re-add it, even if it is still the newest item on the platform. **Exception - edited reviews:** if Reviews Bot writes the item with `"edited": true`, it comes back and stays open even if its state says Replied or Skip. The page shows it with the EDITED REVIEW badge. Once the edited review is handled (a new reply drafted or Joe says skip), Reviews Bot sets `edited` to `false` or removes the field; then the normal Replied/Skip rule applies again.
 3. **Keep** every other carried-over item (not completed) and keep the same `id`.
 4. If an item has `reply.v` (an edited reply, even if empty string was typed), write that text as the item's `suggested_reply` / `draft_response`. Joe's version wins over the bot's rewrite.
 5. If an item has `notes.v`, carry it into `notes` and follow it (for example "check with Andrea first").
-6. If `status.v == "Escalated to Jack"` keep the item `escalated: true` with an empty draft. Once the notes contain Jack's direction, draft a response following it, set `escalated: false`, and keep the same id.
+6. If `status.v == "Escalated to Jack"` keep the item `escalated: true` with an empty draft. Once the notes contain Joe's direction, draft a response following it, set `escalated: false`, and keep the same id.
 7. Add new items from today's scan with new stable ids. Set `date` to today (PT) and refresh `updated_at`.
 
 Page behavior for completed items: they are hidden by default, and the "Show completed" toggle (per browser) shows them struck through.

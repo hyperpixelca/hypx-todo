@@ -53,7 +53,8 @@ The `state` branch file `social-state.json` is separate from the to-do list's `s
 | `summary` | string | short summary or quote of what came in |
 | `received_at` | string | ISO 8601 with offset. Shown as Pacific Time |
 | `post` | string | label of the post (for comments). `""` otherwise |
-| `link` | string | https link to the Meta Business Suite thread or the post |
+| `link` | string | https link to the Meta Business Suite thread, the story or the post. Shown next to the date as "View story" (type `story_mention`), "View post" (type `shared_post`, `reel_share`, `tagged` or `comment`) or "Open thread" (otherwise) |
+| `type` | string, optional | What the item actually is. One of `story_mention`, `shared_post`, `tagged`, `reel_share`, `comment`, `dm` (default when missing). The page shows a pill next to the platform pill: a prominent purple "Story mention"; quieter "Shared post", "Tagged", "Reel share", "Comment". `dm` shows no extra pill |
 | `priority` | string | `needs_reply`, `fyi`, `low_value` (display "Needs reply", "FYI", "Low-value") |
 | `suggested_reply` | string | default text for the editable reply box. `""` for FYI items |
 | `notes` | string, optional | default text for the notes box |
@@ -61,6 +62,8 @@ The `state` branch file `social-state.json` is separate from the to-do list's `s
 | `escalated` | bool, optional | `true` moves the item to the red "Escalated - waiting on Joe" section (no reply box) |
 
 Done is the checkbox on the page (state field `done`).
+
+**Open every thread (Jack, Dec 8):** Social Publisher must open every inbox thread before writing the item and set `type` from what the conversation actually shows. Never copy the inbox preview text into `summary`. The preview can say "sent an attachment" when the message is really a story mention. If an item's `summary` contains "sent an attachment" and it has no `type`, the page shows a small amber "Check thread" warning.
 
 ## Review item (Reviews Bot)
 

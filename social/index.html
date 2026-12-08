@@ -96,6 +96,14 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:0}
 .pst{display:inline-block;font-size:14px;font-weight:700;border-radius:999px;padding:4px 12px}
 .pst.approved,.pst.posted{color:#fff;background:var(--ok)}
 .pst.failed{color:#fff;background:var(--hot)}
+.tag.ty{font-weight:650}
+.tag.ty-story{background:#7c3aed;border-color:#7c3aed;color:#fff;font-weight:800;letter-spacing:.02em}
+.tag.ty-shared{color:#0e7490;border-color:#67c7d8}
+.tag.ty-tagged{color:#4338ca;border-color:#a5b4fc}
+.tag.ty-reel{color:#be185d;border-color:#f9a8d4}
+.tag.ty-comment{color:#475569;border-color:#cbd5e1}
+.tag.chk{background:#fef3c7;border-color:#f59e0b;color:#92400e;font-weight:700}
+@media (prefers-color-scheme:dark){.tag.ty-story{background:#8b5cf6;border-color:#8b5cf6}.tag.ty-shared{color:#67e8f9;border-color:#155e75}.tag.ty-tagged{color:#a5b4fc;border-color:#3730a3}.tag.ty-reel{color:#f9a8d4;border-color:#9d174d}.tag.ty-comment{color:#cbd5e1;border-color:#475569}.tag.chk{background:#3b2f0b;border-color:#b45309;color:#fcd34d}}
 </style>
 </head>
 <body>
@@ -257,6 +265,12 @@ function useReplyBlock(it){const p=postState(it);const draft=hasDraft(it);
 function isFin(it){if(isEdited(it)&&postState(it)!=="approved_to_post")return false;if(it.kind==="social")return cur(it.id,"done")===true;const s=statusOf(it);return s==="Replied"||s==="Skip"||cur(it.id,"done")===true}
 
 // ---------- render ----------
+// V1.3: item type (story mention, shared post, ...) so "sent an attachment" previews are not mistaken for the real content.
+const TYPES={story_mention:["Story mention","story"],shared_post:["Shared post","shared"],tagged:["Tagged","tagged"],reel_share:["Reel share","reel"],comment:["Comment","comment"],dm:["DM","dm"]};
+function typeOf(it){const k=slug(it.type);return TYPES[k]?k:""}
+function typeBadge(it){const k=typeOf(it);if(!k||k==="dm")return "";const [l,c]=TYPES[k];return `<span class="tag ty ty-${c}">${l}</span>`}
+function checkThread(it){if(it.kind!=="social"||typeOf(it))return "";return /sent an attachment/i.test(String(it.summary||""))?`<span class="tag chk" title="The scan used the inbox preview. Open the thread to see what it is.">Check thread</span>`:""}
+function viewLabel(it){const k=typeOf(it);if(it.kind!=="social")return "Open review";if(k==="story_mention")return "View story";if(["shared_post","reel_share","tagged","comment"].includes(k))return "View post";return "Open thread"}
 function tagsFor(it){const t=[];if(it.example)t.push('<span class="tag ex">EXAMPLE</span>');return t.join(" ")}
 function replyBox(it){const v=cur(it.id,"reply"),val=v===undefined?(it.suggested_reply||it.draft_response||""):v;
  const ph=it.kind==="social"&&prKey(it.priority)!=="need"?"No reply needed. Type one here only if you want to reply anyway.":"Type or edit the reply here";
@@ -273,9 +287,9 @@ function card(it,inEsc){
  if(it.kind==="social"){
   const pk=prKey(it.priority),[pl,pc]=PRI[pk];
   return `<div class="card${fin?" fin":""}"><div class="top"><input type="checkbox" data-done="${esc(it.id)}" ${cur(it.id,"done")===true?"checked":""} aria-label="Done"><div class="main">
-  <div class="line1">${inEsc&&c?`<span class="tag cl">${esc(c.short)}</span>`:""}<span class="tag">${esc(it.platform||"")}</span><span class="who">${esc(it.from||"")}</span><span class="tag ${pc}">${pl}</span>${tagsFor(it)}</div>
+  <div class="line1">${inEsc&&c?`<span class="tag cl">${esc(c.short)}</span>`:""}<span class="tag">${esc(it.platform||"")}</span>${typeBadge(it)}${checkThread(it)}<span class="who">${esc(it.from||"")}</span><span class="tag ${pc}">${pl}</span>${tagsFor(it)}</div>
   <p class="came">${esc(it.summary||"")}</p>
-  <div class="d">${it.received_at?when(it.received_at):""}${it.post?` &middot; Post: ${esc(it.post)}`:""}</div>
+  <div class="d">${it.received_at?when(it.received_at):""}${it.post?` &middot; Post: ${esc(it.post)}`:""}${safeUrl(it.link)?` &middot; <span class="lk"><a href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener">${viewLabel(it)}</a></span>`:""}</div>
   ${inEsc?`<div class="nodraft">Escalated - no draft until Joe weighs in.</div>`:""}</div></div>
   <div class="ctl">${inEsc?(hasDraft(it)?replyBox(it):""):replyBox(it)}
   ${inEsc&&!hasDraft(it)&&postState(it)?useReplyBlock(it):""}

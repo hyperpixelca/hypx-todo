@@ -79,6 +79,18 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:0}
 .note{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:13px;margin-bottom:14px}
 @media (min-width:720px){main{padding:30px 22px 80px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cols label.f{margin-top:10px}}
 .appnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.appnav a{display:inline-block;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:650;font-size:13px;line-height:1.2;border-radius:9px;padding:8px 11px}.appnav a.on{background:var(--accent);border-color:var(--accent);color:#fff}
+/* V1.2 layout fix: info column and controls column. Side by side on wide screens, stacked below 1100px. */
+.card{display:flex;flex-direction:column;gap:4px}
+.card>.main,.card>.top{min-width:0}
+.card .ctl{min-width:0}
+.card .ctl>label.f:first-child{margin-top:6px}
+.line1 .tag,.line1 .who{max-width:100%}
+.rtext,.came,.ednote,.nodraft{overflow-wrap:anywhere}
+@media (min-width:1100px){
+ main{max-width:1240px}
+ .card{display:grid;grid-template-columns:minmax(320px,2fr) minmax(0,3fr);column-gap:28px;align-items:start}
+ .card .ctl>label.f:first-child{margin-top:0}
+}
 </style>
 </head>
 <body>
@@ -238,9 +250,10 @@ function card(it,inEsc){
   return `<div class="card${fin?" fin":""}"><div class="top"><input type="checkbox" data-done="${esc(it.id)}" ${cur(it.id,"done")===true?"checked":""} aria-label="Done"><div class="main">
   <div class="line1">${inEsc&&c?`<span class="tag cl">${esc(c.short)}</span>`:""}<span class="tag">${esc(it.platform||"")}</span><span class="who">${esc(it.from||"")}</span><span class="tag ${pc}">${pl}</span>${tagsFor(it)}</div>
   <p class="came">${esc(it.summary||"")}</p>
-  <div class="d">${it.received_at?when(it.received_at):""}${it.post?` &middot; Post: ${esc(it.post)}`:""}</div></div></div>
-  ${inEsc?`<div class="nodraft">Escalated - no draft until Joe weighs in.</div>`:replyBox(it)}
-  ${notesBox(it,"Notes (optional)")}</div>`}
+  <div class="d">${it.received_at?when(it.received_at):""}${it.post?` &middot; Post: ${esc(it.post)}`:""}</div>
+  ${inEsc?`<div class="nodraft">Escalated - no draft until Joe weighs in.</div>`:""}</div></div>
+  <div class="ctl">${inEsc?"":replyBox(it)}
+  ${notesBox(it,"Notes (optional)")}</div></div>`}
  // review
  const lowStars=+it.stars<=2;
  const head=inEsc?`<div class="top"><input type="checkbox" data-escdone="${esc(it.id)}" ${escDone(it)?"checked":""} aria-label="Done (escalated)"><div class="main">`:`<div class="main">`;
@@ -248,10 +261,11 @@ function card(it,inEsc){
   <div class="line1">${inEsc&&c?`<span class="tag cl">${esc(c.short)}</span>`:""}${stars(it.stars)}<span class="tag">${esc(it.platform||"")}</span>${it.location?`<span class="tag">${esc(it.location)}</span>`:""}<span class="who">${esc(it.reviewer||"")}</span>${tagsFor(it)}${isEdited(it)?`<span class="tag ed">EDITED REVIEW</span>`:""}${inEsc&&it.escalation_reason?`<span class="tag need">${esc(it.escalation_reason)}</span>`:""}</div>
   ${it.review_text?`<div class="rtext">&ldquo;${esc(it.review_text)}&rdquo;</div>`:""}
   ${isEdited(it)?`<div class="ednote">The customer edited this review after we replied.${it.previous_review_text?` Earlier review: &ldquo;${esc(it.previous_review_text)}&rdquo;`:""}${it.our_reply_text?` Our reply: &ldquo;${esc(it.our_reply_text)}&rdquo;`:""} ${inEsc?"Joe weighs in first.":"Check the draft still fits."}</div>`:""}
-  <div class="d">${esc(it.date||"")}${safeUrl(it.link)?` &middot; <span class="lk"><a href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener">Open review</a></span>`:""}</div></div>
-  ${inEsc?`<div class="nodraft">Escalated - no draft until Joe weighs in.</div>`:replyBox(it)}
+  <div class="d">${esc(it.date||"")}${safeUrl(it.link)?` &middot; <span class="lk"><a href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener">Open review</a></span>`:""}</div>
+  ${inEsc?`<div class="nodraft">Escalated - no draft until Joe weighs in.</div>`:""}</div>${inEsc?"</div>":""}
+  <div class="ctl">${inEsc?"":replyBox(it)}
   <label class="f">Status</label>${statusSeg(it,RSTATUSES)}
-  ${notesBox(it,inEsc?"Joe's direction / notes for the bot":"Notes for the bot")}</div>${inEsc?"</div>":""}`}
+  ${notesBox(it,inEsc?"Joe's direction / notes for the bot":"Notes for the bot")}</div></div>`}
 function group(c,list,inEsc){const open=list.filter(i=>!isFin(i)).length;
  const shown=showDone?list:list.filter(i=>!isFin(i)||kept.has(i.id));
  const lg=`<span class="logo" style="--lb:${c.brand.logoBg}"><img src="${c.brand.logo}" alt="${esc(c.short)} logo" style="height:${c.brand.h}px"></span>`;

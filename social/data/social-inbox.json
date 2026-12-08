@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "updated_by": "Social Publisher",
+  "updated_at": "2026-12-08T14:30:00-08:00",
+  "items": [
+    {"id":"ex-sp-bb-igdm-001","example":true,"client":"bella_bru","platform":"IG DM","from":"@example_customer","summary":"EXAMPLE: Asks if the cafe is open on Christmas Eve and whether pastries can be pre-ordered.","received_at":"2026-12-08T08:12:00-08:00","post":"","link":"https://business.facebook.com/latest/inbox","priority":"needs_reply","suggested_reply":"EXAMPLE reply: Hi! We will share our holiday hours soon. Please check back in a few days or stop by the cafe for details. Thank you!"},
+    {"id":"ex-sp-bb-igcom-002","example":true,"client":"bella_bru","platform":"IG comment","from":"@example_fan","summary":"EXAMPLE: Heart emojis on the latest latte art reel.","received_at":"2026-12-08T09:03:00-08:00","post":"Latte art reel","link":"https://business.facebook.com/latest/inbox","priority":"low_value","suggested_reply":""},
+    {"id":"ex-sp-el-fbmsg-003","example":true,"client":"east_lawn","platform":"FB message","from":"Example Family Member","summary":"EXAMPLE: Asks for the address and hours of the chapel for a service this weekend.","received_at":"2026-12-08T07:45:00-08:00","post":"","link":"https://business.facebook.com/latest/inbox","priority":"needs_reply","suggested_reply":"EXAMPLE reply: Thank you for reaching out. Please call our office and our team will be glad to help with directions and hours."},
+    {"id":"ex-sp-smf-fbcom-004","example":true,"client":"sactomofo","platform":"FB comment","from":"Example Person","summary":"EXAMPLE: Asks if the weekend market is dog friendly.","received_at":"2026-12-08T10:20:00-08:00","post":"This weekend's events post","link":"https://business.facebook.com/latest/inbox","priority":"needs_reply","suggested_reply":"EXAMPLE reply: Good question! Check the event page for the host's pet policy."},
+    {"id":"ex-sp-smf-chamber-005","example":true,"client":"sactomofo","platform":"Chamber watch","from":"Example Chamber","summary":"EXAMPLE: A chamber posted an event SactoMoFo may want to feature.","received_at":"2026-12-08T11:05:00-08:00","post":"","link":"https://business.facebook.com/latest/inbox","priority":"fyi","suggested_reply":""},
+    {"id":"ex-sp-rhr-igdm-006","example":true,"client":"rhr","platform":"IG DM","from":"@example_homeowner","summary":"EXAMPLE: Wants a kitchen remodel estimate and asks how to book a consult.","received_at":"2026-12-08T09:40:00-08:00","post":"","link":"https://business.facebook.com/latest/inbox","priority":"needs_reply","suggested_reply":"EXAMPLE reply: Thanks for your interest! We would love to talk about your kitchen. Send us a message with your best contact info and we will follow up."}
+  ]
+}

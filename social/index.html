@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>Daily Social Media Checklist</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#16181d;--muted:#6b7280;--line:#e5e7eb;--accent:#2563eb;--hot:#dc2626;--hotbg:#fef2f2;--warn:#b45309;--ok:#15803d}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#171a21;--ink:#e8eaee;--muted:#9aa1ad;--line:#2a2f3a;--accent:#60a5fa;--hot:#f87171;--hotbg:#2a1517;--warn:#fbbf24;--ok:#4ade80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:22px 14px 70px}
+h1{margin:0 0 2px;font-size:26px}
+.sub{color:var(--muted);margin:0 0 16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.bar button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer;font:inherit}
+.bar button.on{border-color:var(--accent);color:var(--accent)}
+.count{color:var(--muted);margin-left:auto}
+.status{color:var(--muted);font-size:13px;margin:0 0 12px;min-height:1em}.status.err{color:var(--hot)}
+.sync{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:16px;font-size:14px}
+.sync[hidden]{display:none}.sync p{margin:0 0 8px;color:var(--muted)}.sync a{color:var(--accent)}
+.sync .row{display:flex;gap:6px;flex-wrap:wrap}
+.sync input{flex:1;min-width:200px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.sync button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer;font:inherit}
+.sync button.pri{background:var(--accent);color:#fff;border-color:var(--accent)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 14px 14px;margin-bottom:18px}
+.panel>h2{font-size:19px;margin:8px 0 2px}
+.meta{color:var(--muted);font-size:13px;margin:0 0 8px}
+.panel.esc{border:2px solid var(--hot);background:var(--hotbg)}
+.panel.esc>h2{color:var(--hot)}
+.grp{border:1px solid var(--line);border-left:6px solid var(--bp);border-radius:12px;background:var(--card);padding:4px 12px 6px;margin-top:12px}
+.gh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 4px}
+.gh h3{margin:0;font-size:16px;color:var(--bt)}
+.gh .n{margin-left:auto;color:var(--muted);font-size:13px}
+.logo{display:inline-flex;align-items:center;padding:4px 8px;border-radius:8px;background:var(--lb);border:1px solid var(--line)}.logo img{display:block;width:auto}
+.empty{color:var(--muted);font-size:14px;padding:8px 0 6px}
+.card{border-top:1px solid var(--line);padding:12px 0}
+.gh+.card{border-top:none}
+.panel.esc .card:first-of-type{border-top:none}
+.panel.esc .card{border-top:1px solid #f3c1c1}
+.top{display:flex;gap:10px;align-items:flex-start}
+.top input[type=checkbox]{width:24px;height:24px;margin-top:1px;flex:none;accent-color:var(--bc);cursor:pointer}
+.main{flex:1;min-width:0}
+.line1{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.who{font-weight:650}
+.tag{display:inline-block;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 8px;font-weight:500;white-space:nowrap}
+.tag.need{color:var(--hot);border-color:var(--hot);font-weight:650}
+.tag.fyi{color:var(--accent);border-color:var(--accent)}
+.tag.low{opacity:.8}
+.tag.ex{color:#92400e;background:#fef3c7;border-color:#f59e0b;font-weight:700;letter-spacing:.03em}
+.tag.cl{color:var(--bt);border-color:var(--bt)}
+.stars{color:#f59e0b;letter-spacing:1px;font-size:15px}.stars.low{color:var(--hot)}
+.came{margin:4px 0 0}
+.d{color:var(--muted);font-size:13px;margin-top:2px}
+.rtext{margin-top:4px;font-style:italic;color:var(--muted);font-size:14px}
+.lk a{color:var(--accent);font-weight:600;font-size:14px}
+label.f{display:block;font-size:12px;font-weight:650;color:var(--muted);margin:10px 0 3px;text-transform:uppercase;letter-spacing:.04em}
+textarea{width:100%;min-height:76px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;resize:vertical}
+textarea.notes{min-height:46px}
+textarea:focus{outline:2px solid var(--accent);outline-offset:0}
+.row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer;font:inherit;font-size:14px}
+.btn.copied{border-color:var(--ok);color:var(--ok)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit;font-size:14px}
+.seg button.on[data-v="Replied"]{background:var(--ok);border-color:var(--ok);color:#fff}
+.seg button.on[data-v="Skip"]{background:var(--muted);border-color:var(--muted);color:#fff}
+.seg button.on[data-v^="Escalated"]{background:var(--hot);border-color:var(--hot);color:#fff}
+.card.fin .who,.card.fin .came,.card.fin .rtext{opacity:.55}
+.card.fin .came{text-decoration:line-through}
+.nodraft{color:var(--hot);font-size:14px;font-weight:600;margin-top:6px}
+.foot{color:var(--muted);font-size:13px;margin-top:10px}
+.stale{color:var(--warn);font-weight:650}
+.note{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:13px;margin-bottom:14px}
+@media (min-width:720px){main{padding:30px 22px 80px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cols label.f{margin-top:10px}}
+</style>
+</head>
+<body>
+<main id="app">
+<h1>Daily Social Media Checklist</h1>
+<p class="sub" id="date">Loading...</p>
+<div class="note" id="exnote" hidden>This page is showing EXAMPLE items only (clearly labeled). Social Publisher and Reviews Bot replace them with the day's real items. Nothing here posts or sends anything.</div>
+<div class="bar">
+  <button id="toggleDone">Show completed</button>
+  <button id="syncBtn" title="Sync settings">&#9881; Connect sync</button>
+  <span class="count" id="count"></span>
+</div>
+<p class="status" id="status"></p>
+<div class="sync" id="syncPanel" hidden>
+  <p>Paste the same GitHub fine-grained token you use on the HyPx To-Do page (hypx-todo repo, Contents read and write). It stays in this browser only and is shared with the to-do page automatically. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a token</a></p>
+  <div class="row"><input type="password" id="tokenIn" placeholder="github_pat_..." autocomplete="off" spellcheck="false"><button class="pri" id="tokenSave">Save</button><button id="tokenDisc">Disconnect</button></div>
+</div>
+<div id="out"></div>
+<p class="foot">Checks, statuses, edited replies and notes save in this browser right away, and sync to GitHub once connected, so they show on any device and the bots can read them before building the next day's list. Edited replies and notes save even when the item is not checked off. Nothing on this page posts, replies or sends anything - copy a reply and send it yourself.</p>
+</main>
+<script>
+// Daily items are written by the bots to social/data/social-inbox.json (Social Publisher) and social/data/reviews.json (Reviews Bot). See SCHEMA.md.
+const CLIENTS=[
+ {key:"bella_bru",name:"Bella Bru Cafe",short:"Bella Bru",brand:{logo:"../logos/bellabru.png",h:34,logoBg:"#FFFFFF",primary:"#426B56",text:"#623A14",check:"#426B56",primaryDark:"#426B56",textDark:"#CEAC8C",checkDark:"#CEAC8C"}},
+ {key:"east_lawn",name:"East Lawn",short:"East Lawn",brand:{logo:"../logos/eastlawn.png",h:30,logoBg:"#F5F0E4",primary:"#384920",text:"#384920",check:"#5A762B",primaryDark:"#5A762B",textDark:"#E8CA64",checkDark:"#E8CA64"}},
+ {key:"sactomofo",name:"SactoMoFo",short:"SactoMoFo",brand:{logo:"../logos/sactomofo.png",h:32,logoBg:"#000000",primary:"#CA2923",text:"#CA2923",check:"#EF6723",primaryDark:"#EF6723",textDark:"#EF6723",checkDark:"#E8A119"}},
+ {key:"rhr",name:"Remarkable Home Remodeling",short:"RHR",brand:{logo:"../logos/remarkable.png",h:26,logoBg:"#FFFFFF",primary:"#D4642C",text:"#112E36",check:"#D4642C",primaryDark:"#D4642C",textDark:"#D4642C",checkDark:"#D4642C"}}
+];
+const ALIAS={bellabru:"bella_bru",bellabrucafe:"bella_bru",eastlawn:"east_lawn",sactomofo:"sactomofo",rhr:"rhr",remarkablehomeremodeling:"rhr",remarkable:"rhr"};
+const keyOf=c=>{const k=String(c||"").toLowerCase().replace(/[^a-z0-9]/g,"");return ALIAS[k]||null};
+const STATUSES=["Replied","Skip","Escalated to Jack"];
+const K="hypx-social-v1",PK="hypx-social-pending",SK="hypx-social-show",TK="jack-todo-token"; // TK is shared with the to-do page (same origin)
+const API="https://api.github.com/repos/hyperpixelca/hypx-todo/contents/social-state.json";
+const RAW="https://raw.githubusercontent.com/hyperpixelca/hypx-todo/state/social-state.json";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const now=()=>new Date().toISOString();
+const ts=v=>typeof v==="string"?Date.parse(v)||0:0;
+const safeUrl=u=>/^https?:\/\//i.test(String(u||""))?String(u):"";
+const ls=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+
+// ---------- state (same mechanism as the to-do page: local cache + pending op log + GitHub contents API on the state branch) ----------
+const FIELDS=["done","status","reply","notes"];
+function norm(o){const s={items:{}};const src=o&&typeof o==="object"&&o.items&&typeof o.items==="object"?o.items:{};
+ for(const[id,it]of Object.entries(src)){if(!it||typeof it!=="object")continue;const n={};
+  for(const f of FIELDS){const x=it[f];if(x&&typeof x==="object"&&"at"in x)n[f]={v:x.v,at:String(x.at)}}
+  if(Object.keys(n).length)s.items[id]=n}
+ return s}
+function apply(s,o){if(o.op!=="set"||!FIELDS.includes(o.f))return s;const it=s.items[o.id]||(s.items[o.id]={});
+ if(!it[o.f]||ts(it[o.f].at)<=ts(o.at))it[o.f]={v:o.v,at:o.at};return s}
+let S=norm(ls(K,null));let P=ls(PK,[]);if(!Array.isArray(P))P=[];
+const kept=new Set(); // items completed in this session stay visible (struck through) until reload so a mis-tap can be undone
+let remote=null,sha=null,busy=false,timer=null,lastSync=null,showDone=localStorage.getItem(SK)==="1",deferRender=false;
+const token=()=>localStorage.getItem(TK)||"";
+function rebuild(){S=P.reduce(apply,norm(JSON.parse(JSON.stringify(remote||S))));cache()}
+function cache(){localStorage.setItem(K,JSON.stringify(S));localStorage.setItem(PK,JSON.stringify(P))}
+function status(t,err){const el=$("status");el.textContent=t;el.classList.toggle("err",!!err)}
+const clock=d=>d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+function idle(){if(!token())status("Not connected, saving in this browser only");else if(lastSync)status("Synced "+clock(lastSync))}
+function set(id,f,v,quiet){if(f==="done"||f==="status")kept.add(id);const o={op:"set",id,f,v,at:now()};P.push(o);apply(S,o);cache();
+ if(!quiet)render();
+ if(token()){status("Saving...");clearTimeout(timer);timer=setTimeout(flush,quiet?1200:600)}else idle()}
+function b64d(b){const bin=atob(b.replace(/\s/g,""));const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)}
+function b64e(s){const u=new TextEncoder().encode(s);let bin="";for(let i=0;i<u.length;i++)bin+=String.fromCharCode(u[i]);return btoa(bin)}
+function hdrs(){const h={"Accept":"application/vnd.github+json"};const t=token();if(t)h.Authorization="Bearer "+t;return h}
+async function why(r){let m="";try{m=(await r.json()).message||""}catch(e){}
+ if(r.status===401)return"token not accepted";if(r.status===403&&/rate limit/i.test(m))return"GitHub rate limit, try again soon";
+ if(r.status===403||r.status===404&&token())return"token can't write to hypx-todo";return(m||("HTTP "+r.status)).slice(0,80)}
+async function pull(){const r=await fetch(API+"?ref=state&t="+Date.now(),{headers:hdrs(),cache:"no-store"});
+ if(r.status===404){remote=norm({});sha=null;return}
+ if((r.status===403||r.status===429)&&!token()){const w=await fetch(RAW+"?t="+Date.now(),{cache:"no-store"});if(w.ok){remote=norm(await w.json());sha=null;return}}
+ if(!r.ok)throw new Error(await why(r));const j=await r.json();sha=j.sha;remote=norm(JSON.parse(b64d(j.content)))}
+async function flush(){if(!token()){idle();return}if(busy){clearTimeout(timer);timer=setTimeout(flush,600);return}
+ busy=true;status("Saving...");
+ try{if(!remote)await pull();
+  for(let tries=0;;tries++){const n=P.length;const next=P.slice(0,n).reduce(apply,norm(JSON.parse(JSON.stringify(remote))));
+   const body={message:"Update social checklist state",content:b64e(JSON.stringify(next,null,1)+"\n"),branch:"state"};if(sha)body.sha=sha;
+   const r=await fetch(API,{method:"PUT",headers:Object.assign(hdrs(),{"Content-Type":"application/json"}),body:JSON.stringify(body),cache:"no-store"});
+   if(r.ok){const j=await r.json();sha=j.content.sha;remote=next;P=P.slice(n);rebuild();safeRender();lastSync=new Date();break}
+   const conflict=r.status===409||r.status===422&&/sha/i.test(await r.clone().text());
+   if(conflict&&tries<4){await pull();continue}
+   throw new Error(await why(r))}
+  if(P.length){busy=false;return flush()}idle()}
+ catch(e){status("Sync error: "+(e.message||"network problem"),true)}
+ finally{busy=false}}
+
+// ---------- data ----------
+let DATA={social:null,reviews:null,err:{}};
+async function loadData(){
+ const get=async(f,k)=>{try{const r=await fetch("data/"+f+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);DATA[k]=await r.json()}catch(e){DATA[k]=null;DATA.err[k]=e.message||"load error"}};
+ await Promise.all([get("social-inbox.json","social"),get("reviews.json","reviews")])}
+async function load(){if(!token())status("Not connected, saving in this browser only");else status("Loading...");
+ try{await Promise.all([loadData(),pull().then(()=>rebuild())]);render();if(token()){lastSync=new Date();if(P.length)await flush();else idle()}else idle()}
+ catch(e){await loadData().catch(()=>{});render();status("Offline - changes save in this browser until sync works"+(e&&e.message?" ("+e.message+")":""),true)}}
+
+// ---------- helpers ----------
+const cur=(id,f)=>{const x=S.items[id]&&S.items[id][f];return x?x.v:undefined};
+const slug=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"");
+function when(iso){const d=new Date(iso);if(isNaN(d))return esc(iso||"");
+ const o={timeZone:"America/Los_Angeles",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"};
+ return d.toLocaleString("en-US",o)+" PT"}
+function dayLabel(ymd){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd||"");if(!m)return ymd||"";
+ return new Date(Date.UTC(+m[1],+m[2]-1,+m[3],12)).toLocaleDateString("en-US",{timeZone:"UTC",weekday:"long",month:"long",day:"numeric",year:"numeric"})}
+const todayPT=()=>new Date().toLocaleDateString("en-CA",{timeZone:"America/Los_Angeles"});
+function brandVars(c){const b=c.brand;return `--bp:${b.primary};--bt:${b.text};--bc:${b.check};--lb:${b.logoBg}`}
+const clientOf=it=>CLIENTS.find(c=>c.key===keyOf(it.client));
+const prKey=p=>{const k=slug(p);return /need/.test(k)?"need":/low/.test(k)?"low":"fyi"};
+const PRI={need:["Needs reply","need"],fyi:["FYI","fyi"],low:["Low-value","low"]};
+
+function items(){ // normalized lists
+ const out={social:[],reviews:[]};
+ for(const it of ((DATA.social&&DATA.social.items)||[])){if(!it||!it.id)continue;out.social.push(Object.assign({kind:"social"},it))}
+ for(const it of ((DATA.reviews&&DATA.reviews.items)||[])){if(!it||!it.id)continue;out.reviews.push(Object.assign({kind:"review"},it))}
+ return out}
+function statusOf(it){const s=cur(it.id,"status");return s===undefined?(it.status||""):s}
+function isEsc(it){const s=cur(it.id,"status");if(s===undefined)return it.escalated===true||it.status==="Escalated to Jack";return s==="Escalated to Jack"}
+function isFin(it){if(it.kind==="social")return cur(it.id,"done")===true;const s=statusOf(it);return s==="Replied"||s==="Skip"||cur(it.id,"done")===true}
+
+// ---------- render ----------
+function tagsFor(it){const t=[];if(it.example)t.push('<span class="tag ex">EXAMPLE</span>');return t.join(" ")}
+function replyBox(it){const v=cur(it.id,"reply"),val=v===undefined?(it.suggested_reply||it.draft_response||""):v;
+ const ph=it.kind==="social"&&prKey(it.priority)!=="need"?"No reply needed. Type one here only if you want to reply anyway.":"Type or edit the reply here";
+ return `<label class="f" for="r-${esc(it.id)}">${it.kind==="review"?"Draft response":"Suggested reply"} (editable)</label><textarea id="r-${esc(it.id)}" data-f="reply" data-id="${esc(it.id)}" placeholder="${ph}">${esc(val)}</textarea>
+ <div class="row2"><button class="btn" data-copy="${esc(it.id)}">Copy reply</button>${safeUrl(it.link)?`<a class="btn" style="text-decoration:none" href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener">Open ${it.kind==="review"?"review":"thread"}</a>`:""}<span class="d">Copy only - nothing is sent from this page.</span></div>`}
+function notesBox(it,label){const v=cur(it.id,"notes"),val=v===undefined?(it.notes||""):v;
+ return `<label class="f" for="n-${esc(it.id)}">${label}</label><textarea class="notes" id="n-${esc(it.id)}" data-f="notes" data-id="${esc(it.id)}" placeholder="Optional">${esc(val)}</textarea>`}
+function statusSeg(it){const s=statusOf(it);
+ return `<div class="seg" role="group" aria-label="Status">${STATUSES.map(x=>`<button data-st="${esc(it.id)}" data-v="${x}" class="${s===x?"on":""}">${x}</button>`).join("")}</div>`}
+function stars(n){n=Math.max(0,Math.min(5,Math.round(+n||0)));return `<span class="stars${n<=2?" low":""}" aria-label="${n} stars">${"★".repeat(n)}${"☆".repeat(5-n)}</span>`}
+function card(it,inEsc){
+ const c=clientOf(it),fin=isFin(it);
+ if(it.kind==="social"){
+  const pk=prKey(it.priority),[pl,pc]=PRI[pk];
+  return `<div class="card${fin?" fin":""}"><div class="top"><input type="checkbox" data-done="${esc(it.id)}" ${cur(it.id,"done")===true?"checked":""} aria-label="Done"><div class="main">
+  <div class="line1">${inEsc&&c?`<span class="tag cl">${esc(c.short)}</span>`:""}<span class="tag">${esc(it.platform||"")}</span><span class="who">${esc(it.from||"")}</span><span class="tag ${pc}">${pl}</span>${tagsFor(it)}</div>
+  <p class="came">${esc(it.summary||"")}</p>
+  <div class="d">${it.received_at?when(it.received_at):""}${it.post?` &middot; Post: ${esc(it.post)}`:""}</div></div></div>
+  ${inEsc?`<div class="nodraft">Escalated - no draft until Jack weighs in.</div>`:replyBox(it)}
+  ${notesBox(it,"Notes (optional)")}</div>`}
+ // review
+ const lowStars=+it.stars<=2;
+ return `<div class="card${fin?" fin":""}"><div class="main">
+  <div class="line1">${inEsc&&c?`<span class="tag cl">${esc(c.short)}</span>`:""}${stars(it.stars)}<span class="tag">${esc(it.platform||"")}</span>${it.location?`<span class="tag">${esc(it.location)}</span>`:""}<span class="who">${esc(it.reviewer||"")}</span>${tagsFor(it)}${inEsc&&it.escalation_reason?`<span class="tag need">${esc(it.escalation_reason)}</span>`:""}</div>
+  ${it.review_text?`<div class="rtext">&ldquo;${esc(it.review_text)}&rdquo;</div>`:""}
+  <div class="d">${esc(it.date||"")}${safeUrl(it.link)?` &middot; <span class="lk"><a href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener">Open review</a></span>`:""}</div></div>
+  ${inEsc?`<div class="nodraft">Escalated - no draft until Jack weighs in.</div>`:replyBox(it)}
+  <label class="f">Status</label>${statusSeg(it)}
+  ${notesBox(it,inEsc?"Jack's direction / notes for the bot":"Notes for the bot")}</div>`}
+function group(c,list,inEsc){const open=list.filter(i=>!isFin(i)).length;
+ const shown=showDone?list:list.filter(i=>!isFin(i)||kept.has(i.id));
+ const lg=`<span class="logo" style="--lb:${c.brand.logoBg}"><img src="${c.brand.logo}" alt="${esc(c.short)} logo" style="height:${c.brand.h}px"></span>`;
+ const sorted=shown.slice().sort((a,b)=>(a.kind==="social"?({need:0,fyi:1,low:2})[prKey(a.priority)]-({need:0,fyi:1,low:2})[prKey(b.priority)]:0));
+ return `<div class="grp" style="${brandVars(c)}"><div class="gh">${lg}<h3>${esc(c.name)}</h3><span class="n">${open} open</span></div>
+ ${sorted.length?`<div class="cols-wrap">${sorted.map(i=>card(i,inEsc)).join("")}</div>`:`<div class="empty">${list.length?"All done for today.":"Nothing new from today's scan."}</div>`}</div>`}
+function secMeta(sec,k){if(!sec)return `<p class="meta stale">Could not load today's ${k==="social"?"social inbox":"reviews"} file${DATA.err[k]?" ("+esc(DATA.err[k])+")":""}.</p>`;
+ const stale=sec.date&&sec.date!==todayPT();
+ return `<p class="meta">${sec.updated_by?`Updated by ${esc(sec.updated_by)}`:""}${sec.updated_at?` &middot; ${when(sec.updated_at)}`:""}${stale?` &middot; <span class="stale">List is for ${esc(sec.date)}, not today</span>`:""}</p>`}
+function safeRender(){const a=document.activeElement;if(a&&a.tagName==="TEXTAREA"){deferRender=true;return}render()}
+function render(){deferRender=false;
+ const L=items();const all=[...L.social,...L.reviews];
+ const esc_=all.filter(isEsc),soc=L.social.filter(i=>!isEsc(i)),rev=L.reviews.filter(i=>!isEsc(i));
+ const date=(DATA.social&&DATA.social.date)||(DATA.reviews&&DATA.reviews.date)||todayPT();
+ $("date").textContent=dayLabel(date)+" (Pacific Time)";
+ $("exnote").hidden=!all.length||!all.every(i=>i.example);
+ let h="";
+ // escalated
+ const escShown=showDone?esc_:esc_.filter(i=>!isFin(i)||kept.has(i.id));
+ h+=`<section class="panel esc"><h2>Escalated - waiting on Jack</h2><p class="meta">Negative, legal, medical or safety items. No draft until Jack weighs in. Write the direction in the box, then mark Replied or Skip when it is handled.</p>
+ ${escShown.length?escShown.map(i=>card(i,true)).join(""):`<div class="empty">Nothing escalated today.</div>`}</section>`;
+ const sec=(title,k,list,inEsc)=>`<section class="panel"><h2>${title}</h2>${secMeta(DATA[k],k)}${CLIENTS.map(c=>group(c,list.filter(i=>keyOf(i.client)===c.key),false)).join("")}${list.some(i=>!keyOf(i.client))?`<div class="empty">Some items have an unknown client and are not shown. Check the data file.</div>`:""}</section>`;
+ h+=sec("Social Inbox","social",soc);
+ h+=sec("Reviews","reviews",rev);
+ $("out").innerHTML=h;
+ const fin=all.filter(isFin).length;
+ $("count").textContent=`${all.length-fin} open, ${fin} completed`;
+ $("toggleDone").textContent=showDone?"Hide completed":"Show completed";$("toggleDone").classList.toggle("on",showDone);
+ $("syncBtn").innerHTML=token()?"&#9881; Sync":"&#9881; Connect sync"}
+
+// ---------- events ----------
+document.addEventListener("change",e=>{const t=e.target;
+ if(t.dataset&&t.dataset.done!==undefined&&t.type==="checkbox")set(t.dataset.done,"done",t.checked);
+ else if(t.tagName==="TEXTAREA"&&t.dataset.f){set(t.dataset.id,t.dataset.f,t.value,true);if(deferRender){render()}}});
+let inT=null;
+document.addEventListener("input",e=>{const t=e.target;if(t.tagName==="TEXTAREA"&&t.dataset.f){clearTimeout(inT);inT=setTimeout(()=>set(t.dataset.id,t.dataset.f,t.value,true),900)}});
+document.addEventListener("focusout",e=>{if(deferRender&&e.target.tagName==="TEXTAREA")setTimeout(()=>{if(document.activeElement.tagName!=="TEXTAREA")render()},50)});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.st){const id=d.st;set(id,"status",cur(id,"status")===d.v?"":d.v)}
+ else if(d.copy){const ta=document.getElementById("r-"+d.copy);if(!ta)return;const done=()=>{b.textContent="Copied";b.classList.add("copied");setTimeout(()=>{b.textContent="Copy reply";b.classList.remove("copied")},1500)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ta.value).then(done,()=>{ta.select();document.execCommand("copy");done()});else{ta.select();document.execCommand("copy");done()}}});
+$("toggleDone").onclick=()=>{showDone=!showDone;localStorage.setItem(SK,showDone?"1":"0");render()};
+$("syncBtn").onclick=()=>{const p=$("syncPanel");p.hidden=!p.hidden;if(!p.hidden)$("tokenIn").focus()};
+$("tokenSave").onclick=async()=>{const v=$("tokenIn").value.trim();if(!v)return;localStorage.setItem(TK,v);$("tokenIn").value="";$("syncPanel").hidden=true;render();remote=null;sha=null;
+ status("Connecting...");try{await pull();rebuild();render();await flush()}catch(e){status("Sync error: "+(e.message||"network problem"),true)}};
+$("tokenDisc").onclick=()=>{localStorage.removeItem(TK);$("tokenIn").value="";$("syncPanel").hidden=true;lastSync=null;render();idle()};
+$("tokenIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("tokenSave").click()});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&!busy&&!P.length&&!(document.activeElement&&document.activeElement.tagName==="TEXTAREA"))load()});
+render();load();
+</script>
+</body>
+</html>

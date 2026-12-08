@@ -1,0 +1,121 @@
+# Daily Social Media Checklist - data schema (V1)
+
+Page: https://hyperpixelca.github.io/hypx-todo/social/
+Repo: `hyperpixelca/hypx-todo` (public - no customer private data, tokens or private URLs in these files).
+Rule for all text: no em dashes, regular hyphens only.
+
+The page posts and sends nothing. It only displays items and saves check-offs, statuses, edited replies and notes.
+
+## Who writes what
+
+| File (on `main`) | Written by | Contains |
+|---|---|---|
+| `social/data/social-inbox.json` | Social Publisher | the "Social Inbox" section |
+| `social/data/reviews.json` | Reviews Bot | the "Reviews" section |
+| `social-state.json` (on the `state` branch) | the page only (Joe or Jack's taps) | done, status, edited reply, notes |
+
+Each bot owns exactly one data file, so the two bots never conflict. (V1 uses two files instead of one `items.json` for that reason.) Both files are replaced in full every day. Publish with `tools/write_social_data.sh social-inbox file.json` or `tools/write_social_data.sh reviews file.json` (validates, commits that one file, retries on conflict), or commit the file with git yourself.
+
+The `state` branch file `social-state.json` is separate from the to-do list's `state.json`. The Monday to-do cleanup never touches it.
+
+## Section file shape (both files)
+
+```json
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "updated_by": "Social Publisher",
+  "updated_at": "2026-12-08T14:30:00-08:00",
+  "items": [ ... ]
+}
+```
+
+- `date` - the list's day, `YYYY-MM-DD`, Pacific Time. The page shows a warning if it is not today.
+- `updated_at` - ISO 8601 with a Pacific offset.
+- `items` - array. An empty array is valid and means "scan ran, nothing new". Clients with no items show "Nothing new from today's scan."
+
+### Client values
+
+`bella_bru`, `east_lawn`, `sactomofo`, `rhr` (RHR = Remarkable Home Remodeling). The page also accepts "Bella Bru", "Bella Bru Cafe", "East Lawn", "SactoMoFo", "RHR", "Remarkable Home Remodeling". Items with any other client are not shown.
+
+### ID rules (important)
+
+`id` must be stable from day to day for the same real item and unique across both files. Build it from the source, for example `ig-dm-<thread id>`, `fb-comment-<comment id>`, `chamber-<post id>`, `rev-google-<review id>`, `rev-yelp-<review id>`. Never reuse an id for a different item. This is how a checked-off item stays gone. Example items use the prefix `ex-` and `"example": true`.
+
+## Social Inbox item (Social Publisher)
+
+| Field | Type | Notes |
+|---|---|---|
+| `id` | string | stable, see ID rules |
+| `client` | string | see client values |
+| `platform` | string | `IG DM`, `IG comment`, `FB comment`, `FB message`, `Chamber watch` |
+| `from` | string | sender name or handle |
+| `summary` | string | short summary or quote of what came in |
+| `received_at` | string | ISO 8601 with offset. Shown as Pacific Time |
+| `post` | string | label of the post (for comments). `""` otherwise |
+| `link` | string | https link to the Meta Business Suite thread or the post |
+| `priority` | string | `needs_reply`, `fyi`, `low_value` (display "Needs reply", "FYI", "Low-value") |
+| `suggested_reply` | string | default text for the editable reply box. `""` for FYI items |
+| `notes` | string, optional | default text for the notes box |
+| `example` | bool, optional | `true` shows an EXAMPLE badge |
+| `escalated` | bool, optional | `true` moves the item to the red "Escalated - waiting on Jack" section (no reply box) |
+
+Done is the checkbox on the page (state field `done`).
+
+## Review item (Reviews Bot)
+
+| Field | Type | Notes |
+|---|---|---|
+| `id` | string | stable, see ID rules |
+| `client` | string | see client values |
+| `location` | string | location name, `""` if single location |
+| `platform` | string | `Google`, `Yelp`, or another site name |
+| `stars` | number | 1 to 5 |
+| `reviewer` | string | reviewer name as shown |
+| `date` | string | review date `YYYY-MM-DD` |
+| `link` | string | https link to the review |
+| `review_text` | string, optional | short excerpt of the review |
+| `draft_response` | string | default text for the editable box. Use `""` when `escalated` is true |
+| `escalated` | bool | `true` for negative, legal, medical or safety reviews. Shown in the red section at the top with no draft and a "Jack's direction / notes for the bot" box |
+| `escalation_reason` | string, optional | e.g. `Negative`, `Legal`, `Medical`, `Safety` |
+| `notes` | string, optional | default text for the notes box |
+| `example` | bool, optional | `true` shows an EXAMPLE badge |
+
+Status buttons on the page: `Replied`, `Skip`, `Escalated to Jack` (state field `status`). Pressing `Escalated to Jack` on any review moves it to the red section live. Pressing the active button again clears it.
+
+## State the bots read back (`social-state.json`, `state` branch)
+
+```json
+{
+  "items": {
+    "<item id>": {
+      "done":   { "v": true,  "at": "2026-12-08T22:10:00.000Z" },
+      "status": { "v": "Replied", "at": "..." },
+      "reply":  { "v": "Joe's edited text", "at": "..." },
+      "notes":  { "v": "check with Andrea first", "at": "..." }
+    }
+  }
+}
+```
+
+- Each field is `{v, at}`; `at` is a UTC timestamp and the latest `at` wins.
+- `done.v` is `true` or `false`. `status.v` is `"Replied"`, `"Skip"`, `"Escalated to Jack"` or `""` (cleared). `reply.v` and `notes.v` are strings (a cleared box is `""`).
+- A field is absent until someone touches it. Edited replies and notes are saved even when the item is not checked off.
+
+Read it with `tools/read_social_state.sh` (full JSON), `tools/read_social_state.sh summary` (tab-separated), or `tools/read_social_state.sh completed` (ids to drop). Without gh: `curl https://raw.githubusercontent.com/hyperpixelca/hypx-todo/state/social-state.json` (may lag a few minutes behind the API).
+
+### Daily rebuild rule for both bots (before writing the next day's file)
+
+1. Read the state.
+2. **Drop** every item whose id is "completed": social `done.v == true`; review `status.v` is `Replied` or `Skip` (or `done.v == true`). Do not re-add it, even if it is still the newest item on the platform.
+3. **Keep** every other carried-over item (not completed) and keep the same `id`.
+4. If an item has `reply.v` (an edited reply, even if empty string was typed), write that text as the item's `suggested_reply` / `draft_response`. Joe's version wins over the bot's rewrite.
+5. If an item has `notes.v`, carry it into `notes` and follow it (for example "check with Andrea first").
+6. If `status.v == "Escalated to Jack"` keep the item `escalated: true` with an empty draft. Once the notes contain Jack's direction, draft a response following it, set `escalated: false`, and keep the same id.
+7. Add new items from today's scan with new stable ids. Set `date` to today (PT) and refresh `updated_at`.
+
+Page behavior for completed items: they are hidden by default, and the "Show completed" toggle (per browser) shows them struck through.
+
+## Saving mechanism (same as the HyPx To-Do page)
+
+The page keeps changes in the browser first and syncs them with the GitHub contents API to the `state` branch, using the same fine-grained token stored in the browser under the key the to-do page uses (`jack-todo-token`, shared because both pages are on the same site). Connect once with the gear button; without a token changes stay in that browser only. Reading works without a token (public repo).

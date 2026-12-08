@@ -91,6 +91,11 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:0}
  .card{display:grid;grid-template-columns:minmax(320px,2fr) minmax(0,3fr);column-gap:28px;align-items:start}
  .card .ctl>label.f:first-child{margin-top:0}
 }
+.use{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.btn.use-btn{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:650}
+.pst{display:inline-block;font-size:14px;font-weight:700;border-radius:999px;padding:4px 12px}
+.pst.approved,.pst.posted{color:#fff;background:var(--ok)}
+.pst.failed{color:#fff;background:var(--hot)}
 </style>
 </head>
 <body>
@@ -137,7 +142,7 @@ const safeUrl=u=>/^https?:\/\//i.test(String(u||""))?String(u):"";
 const ls=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 
 // ---------- state (same mechanism as the to-do page: local cache + pending op log + GitHub contents API on the state branch) ----------
-const FIELDS=["done","status","reply","notes"];
+const FIELDS=["done","status","reply","notes","approved_at","posted_at","post_note"];
 function norm(o){const s={items:{}};const src=o&&typeof o==="object"&&o.items&&typeof o.items==="object"?o.items:{};
  for(const[id,it]of Object.entries(src)){if(!it||typeof it!=="object")continue;const n={};
   for(const f of FIELDS){const x=it[f];if(x&&typeof x==="object"&&"at"in x)n[f]={v:x.v,at:String(x.at)}}
@@ -230,14 +235,34 @@ function isEsc(it){const s=cur(it.id,"status");if(s===undefined)return it.escala
 // Escalated checkbox (V1.2): uses the same "done" state field as the Social Inbox checkbox, so bots read it the same way.
 function escDone(it){return cur(it.id,"done")===true}
 function isEscFin(it){return escDone(it)||statusOf(it)==="Replied"||statusOf(it)==="Skip"}
-function isFin(it){if(isEdited(it))return false;if(it.kind==="social")return cur(it.id,"done")===true;const s=statusOf(it);return s==="Replied"||s==="Skip"||cur(it.id,"done")===true}
+// Use this reply (V1.2): status "approved_to_post" set by the page; "posted" / "post_failed" written back by bots
+// (in the state file, or as "post_status" on the item in the daily data file).
+const POSTV=["approved_to_post","posted","post_failed"];
+function postState(it){const ps=slug(it.post_status||"");
+ const dataV=ps==="posted"?"posted":(ps==="post_failed"||ps==="failed")?"post_failed":"";
+ if(dataV)return dataV;
+ const st=S.items[it.id]&&S.items[it.id].status;
+ return st&&POSTV.includes(st.v)?st.v:""}
+function replyVal(it){const v=cur(it.id,"reply");return String(v===undefined?(it.suggested_reply||it.draft_response||""):v)}
+function hasDraft(it){return replyVal(it).trim()!==""||!!(it.suggested_reply||it.draft_response)}
+function isPosted(it){return postState(it)==="posted"}
+function useReplyBlock(it){const p=postState(it);const draft=hasDraft(it);
+ if(!draft&&p==="")return "";
+ let h='<div class="use">';
+ if(p==="posted"){const pa=cur(it.id,"posted_at")||it.posted_at;h+=`<span class="pst posted">Posted${pa?` - ${when(pa)}`:""}</span>`}
+ else if(p==="post_failed"){const n=cur(it.id,"post_note")||it.post_fail_note||it.post_note||"";h+=`<span class="pst failed">Post failed${n?` - ${esc(n)}`:""}</span>`}
+ else if(p==="approved_to_post"){const aa=cur(it.id,"approved_at");h+=`<span class="pst approved">Approved - bot will post</span><button class="btn" data-undo="${esc(it.id)}">Undo</button>`}
+ if(p!=="posted"&&p!=="approved_to_post"&&draft)h+=`<button class="btn use-btn" data-use="${esc(it.id)}">${p==="post_failed"?"Use this reply again":"Use this reply"}</button>`;
+ return h+"</div>"}
+function isFin(it){if(isEdited(it)&&postState(it)!=="approved_to_post")return false;if(it.kind==="social")return cur(it.id,"done")===true;const s=statusOf(it);return s==="Replied"||s==="Skip"||cur(it.id,"done")===true}
 
 // ---------- render ----------
 function tagsFor(it){const t=[];if(it.example)t.push('<span class="tag ex">EXAMPLE</span>');return t.join(" ")}
 function replyBox(it){const v=cur(it.id,"reply"),val=v===undefined?(it.suggested_reply||it.draft_response||""):v;
  const ph=it.kind==="social"&&prKey(it.priority)!=="need"?"No reply needed. Type one here only if you want to reply anyway.":"Type or edit the reply here";
  return `<label class="f" for="r-${esc(it.id)}">${it.kind==="review"?"Draft response":"Suggested reply"} (editable)</label><textarea id="r-${esc(it.id)}" data-f="reply" data-id="${esc(it.id)}" placeholder="${ph}">${esc(val)}</textarea>
- <div class="row2"><button class="btn" data-copy="${esc(it.id)}">Copy reply</button>${safeUrl(it.link)?`<a class="btn" style="text-decoration:none" href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener">Open ${it.kind==="review"?"review":"thread"}</a>`:""}<span class="d">Copy only - nothing is sent from this page.</span></div>`}
+ <div class="row2"><button class="btn" data-copy="${esc(it.id)}">Copy reply</button>${safeUrl(it.link)?`<a class="btn" style="text-decoration:none" href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener">Open ${it.kind==="review"?"review":"thread"}</a>`:""}<span class="d">Copy only - nothing is sent from this page.</span></div>
+ ${useReplyBlock(it)}`}
 function notesBox(it,label){const v=cur(it.id,"notes"),val=v===undefined?(it.notes||""):v;
  return `<label class="f" for="n-${esc(it.id)}">${label}</label><textarea class="notes" id="n-${esc(it.id)}" data-f="notes" data-id="${esc(it.id)}" placeholder="Optional">${esc(val)}</textarea>`}
 function statusSeg(it,list){const s=effStatus(it);
@@ -252,7 +277,8 @@ function card(it,inEsc){
   <p class="came">${esc(it.summary||"")}</p>
   <div class="d">${it.received_at?when(it.received_at):""}${it.post?` &middot; Post: ${esc(it.post)}`:""}</div>
   ${inEsc?`<div class="nodraft">Escalated - no draft until Joe weighs in.</div>`:""}</div></div>
-  <div class="ctl">${inEsc?"":replyBox(it)}
+  <div class="ctl">${inEsc?(hasDraft(it)?replyBox(it):""):replyBox(it)}
+  ${inEsc&&!hasDraft(it)&&postState(it)?useReplyBlock(it):""}
   ${notesBox(it,"Notes (optional)")}</div></div>`}
  // review
  const lowStars=+it.stars<=2;
@@ -263,7 +289,8 @@ function card(it,inEsc){
   ${isEdited(it)?`<div class="ednote">The customer edited this review after we replied.${it.previous_review_text?` Earlier review: &ldquo;${esc(it.previous_review_text)}&rdquo;`:""}${it.our_reply_text?` Our reply: &ldquo;${esc(it.our_reply_text)}&rdquo;`:""} ${inEsc?"Joe weighs in first.":"Check the draft still fits."}</div>`:""}
   <div class="d">${esc(it.date||"")}${safeUrl(it.link)?` &middot; <span class="lk"><a href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener">Open review</a></span>`:""}</div>
   ${inEsc?`<div class="nodraft">Escalated - no draft until Joe weighs in.</div>`:""}</div>${inEsc?"</div>":""}
-  <div class="ctl">${inEsc?"":replyBox(it)}
+  <div class="ctl">${inEsc?(hasDraft(it)?replyBox(it):""):replyBox(it)}
+  ${inEsc&&!hasDraft(it)&&postState(it)?useReplyBlock(it):""}
   <label class="f">Status</label>${statusSeg(it,RSTATUSES)}
   ${notesBox(it,inEsc?"Joe's direction / notes for the bot":"Notes for the bot")}</div></div>`}
 function group(c,list,inEsc){const open=list.filter(i=>!isFin(i)).length;
@@ -308,6 +335,9 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  if(d.st){const id=d.st,b=d.v;const it=[...items().social,...items().reviews].find(x=>x.id===id);
   const eff=it?effStatus(it):cur(id,"status");
   set(id,"status",eff===b?"":b)}
+ else if(d.use){const id=d.use;const ta=document.getElementById("r-"+id);const txt=ta?ta.value:"";const at=now();
+  set(id,"reply",txt,true);const o={op:"set",id,f:"approved_at",v:at,at};P.push(o);apply(S,o);set(id,"status","approved_to_post")}
+ else if(d.undo){set(d.undo,"status","")}
  else if(d.copy){const ta=document.getElementById("r-"+d.copy);if(!ta)return;const done=()=>{b.textContent="Copied";b.classList.add("copied");setTimeout(()=>{b.textContent="Copy reply";b.classList.remove("copied")},1500)};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ta.value).then(done,()=>{ta.select();document.execCommand("copy");done()});else{ta.select();document.execCommand("copy");done()}}});
 $("toggleDone").onclick=()=>{showDone=!showDone;localStorage.setItem(SK,showDone?"1":"0");render()};

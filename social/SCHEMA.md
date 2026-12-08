@@ -119,6 +119,41 @@ Read it with `tools/read_social_state.sh` (full JSON), `tools/read_social_state.
 
 Page behavior for completed items: they are hidden by default, and the "Show completed" toggle (per browser) shows them struck through.
 
+## Use this reply: approval and posting (V1.2)
+
+Under every suggested reply / draft response box (Social Inbox and Reviews) there is a green **Use this reply** button. Escalated items only get it once a draft exists (a non-empty reply box or draft in the data file).
+
+**When Jack or Joe clicks "Use this reply"** the page saves three fields for that item in `social-state.json` (same `{v, at}` pattern):
+
+```json
+"rev-google-bella_natomas-maye-bain-2026-12-07": {
+  "reply":       { "v": "Thank you, Maye! ...", "at": "2026-12-08T22:14:08.669Z" },
+  "approved_at": { "v": "2026-12-08T22:14:08.669Z", "at": "2026-12-08T22:14:08.669Z" },
+  "status":      { "v": "approved_to_post", "at": "2026-12-08T22:14:08.669Z" }
+}
+```
+
+- `status.v = "approved_to_post"` - approved for the bot to post.
+- `reply.v` - the exact text in the box at click time, including any edits. Post this text, do not rewrite it.
+- `approved_at.v` - when it was approved (UTC ISO).
+- The card shows a green "Approved - bot will post" and the button becomes **Undo**. Undo sets `status.v` back to `""`.
+- The page itself still posts and sends nothing. The bots do the posting.
+
+**What the bots write back** (after trying to post):
+
+| Result | State to write in `social-state.json` | Page shows |
+|---|---|---|
+| Posted | `status.v = "posted"` and `posted_at = {v: <UTC ISO>, at: <UTC ISO>}` | green "Posted" with the time |
+| Failed | `status.v = "post_failed"` and `post_note = {v: "<short reason>", at: <UTC ISO>}` | red "Post failed - <reason>" plus a "Use this reply again" button |
+
+Bots may also put the result on the item in their daily data file instead: `"post_status": "posted"` with `"posted_at"`, or `"post_status": "post_failed"` with `"post_fail_note"`. The data-file value wins if it says posted or post_failed.
+
+**Bot flow each run (Reviews Bot for `reviews`, Social Publisher for `social-inbox`):**
+1. `tools/read_social_state.sh approved reviews` or `tools/read_social_state.sh approved social-inbox` lists `{id, status, reply, approved_at}` for approved items of that source that are not yet posted.
+2. Post `reply` exactly as given on the right platform/thread for that id.
+3. Write back `posted` (+ `posted_at`) or `post_failed` (+ `post_note`).
+4. Next day's list: drop items with `status.v = "posted"` (also listed by `tools/read_social_state.sh completed`). Keep `post_failed` items so they can be retried, and keep `approved_to_post` items until posted.
+
 ## Saving mechanism (same as the HyPx To-Do page)
 
 The page keeps changes in the browser first and syncs them with the GitHub contents API to the `state` branch, using the same fine-grained token stored in the browser under the key the to-do page uses (`jack-todo-token`, shared because both pages are on the same site). Connect once with the gear button; without a token changes stay in that browser only. Reading works without a token (public repo).

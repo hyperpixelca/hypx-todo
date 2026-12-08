@@ -2,13 +2,79 @@
   "schema_version": 1,
   "date": "2026-12-08",
   "updated_by": "Social Publisher",
-  "updated_at": "2026-12-08T14:30:00-08:00",
+  "updated_at": "2026-12-08T14:05:00-08:00",
   "items": [
-    {"id":"ex-sp-bb-igdm-001","example":true,"client":"bella_bru","platform":"IG DM","from":"@example_customer","summary":"EXAMPLE: Asks if the cafe is open on Christmas Eve and whether pastries can be pre-ordered.","received_at":"2026-12-08T08:12:00-08:00","post":"","link":"https://business.facebook.com/latest/inbox","priority":"needs_reply","suggested_reply":"EXAMPLE reply: Hi! We will share our holiday hours soon. Please check back in a few days or stop by the cafe for details. Thank you!"},
-    {"id":"ex-sp-bb-igcom-002","example":true,"client":"bella_bru","platform":"IG comment","from":"@example_fan","summary":"EXAMPLE: Heart emojis on the latest latte art reel.","received_at":"2026-12-08T09:03:00-08:00","post":"Latte art reel","link":"https://business.facebook.com/latest/inbox","priority":"low_value","suggested_reply":""},
-    {"id":"ex-sp-el-fbmsg-003","example":true,"client":"east_lawn","platform":"FB message","from":"Example Family Member","summary":"EXAMPLE: Asks for the address and hours of the chapel for a service this weekend.","received_at":"2026-12-08T07:45:00-08:00","post":"","link":"https://business.facebook.com/latest/inbox","priority":"needs_reply","suggested_reply":"EXAMPLE reply: Thank you for reaching out. Please call our office and our team will be glad to help with directions and hours."},
-    {"id":"ex-sp-smf-fbcom-004","example":true,"client":"sactomofo","platform":"FB comment","from":"Example Person","summary":"EXAMPLE: Asks if the weekend market is dog friendly.","received_at":"2026-12-08T10:20:00-08:00","post":"This weekend's events post","link":"https://business.facebook.com/latest/inbox","priority":"needs_reply","suggested_reply":"EXAMPLE reply: Good question! Check the event page for the host's pet policy."},
-    {"id":"ex-sp-smf-chamber-005","example":true,"client":"sactomofo","platform":"Chamber watch","from":"Example Chamber","summary":"EXAMPLE: A chamber posted an event SactoMoFo may want to feature.","received_at":"2026-12-08T11:05:00-08:00","post":"","link":"https://business.facebook.com/latest/inbox","priority":"fyi","suggested_reply":""},
-    {"id":"ex-sp-rhr-igdm-006","example":true,"client":"rhr","platform":"IG DM","from":"@example_homeowner","summary":"EXAMPLE: Wants a kitchen remodel estimate and asks how to book a consult.","received_at":"2026-12-08T09:40:00-08:00","post":"","link":"https://business.facebook.com/latest/inbox","priority":"needs_reply","suggested_reply":"EXAMPLE reply: Thanks for your interest! We would love to talk about your kitchen. Send us a message with your best contact info and we will follow up."}
+    {
+      "id": "sp-bb-igdm-sel-valverio-20261207",
+      "client": "bella_bru",
+      "platform": "IG DM",
+      "from": "Sel V.",
+      "summary": "Sent an attachment and mentioned Bella Bru in their story (Mon 12:44 PM). Not unread.",
+      "received_at": "2026-12-07T12:44:00-08:00",
+      "post": "",
+      "link": "https://business.facebook.com/latest/inbox/all/?business_id=1721229857944824",
+      "priority": "low_value",
+      "suggested_reply": "Thank you so much for the shoutout! We love having you at Bella Bru."
+    },
+    {
+      "id": "sp-bb-igdm-laron-bailey-20261207",
+      "client": "bella_bru",
+      "platform": "IG DM",
+      "from": "Laron B.",
+      "summary": "Sent an attachment. Not unread.",
+      "received_at": "2026-12-07T12:00:00-08:00",
+      "post": "",
+      "link": "https://business.facebook.com/latest/inbox/all/?business_id=1721229857944824",
+      "priority": "low_value",
+      "suggested_reply": ""
+    },
+    {
+      "id": "sp-el-fbcom-page-reply-lizeth-20261207",
+      "client": "east_lawn",
+      "platform": "FB comment",
+      "from": "East Lawn (page)",
+      "summary": "Our own reply to Lizeth M.: \"So glad you could make it out!\" Her comment was reported Dec 7. No action needed.",
+      "received_at": "2026-12-07T18:00:00-08:00",
+      "post": "Luminary Remembrance Program post",
+      "link": "https://business.facebook.com/latest/inbox/all/?asset_id=107192355997322",
+      "priority": "fyi",
+      "suggested_reply": ""
+    },
+    {
+      "id": "sp-rhr-fbcom-amanda-beltz-saltillo-20261207",
+      "client": "rhr",
+      "platform": "FB comment",
+      "from": "Amanda B.",
+      "summary": "Thumbs-up emoji comment.",
+      "received_at": "2026-12-07T21:00:00-08:00",
+      "post": "Saltillo tile deck post",
+      "link": "https://business.facebook.com/latest/inbox/all/?business_id=2196355177116373",
+      "priority": "low_value",
+      "suggested_reply": "Thanks, Amanda! That Saltillo tile turned out beautiful."
+    },
+    {
+      "id": "sp-rhr-fbcom-page-whole-home-20261207",
+      "client": "rhr",
+      "platform": "FB comment",
+      "from": "Remarkable Home Remodeling (page)",
+      "summary": "Our own comment: \"Such a fantastic project!\" No action needed.",
+      "received_at": "2026-12-07T15:00:00-08:00",
+      "post": "Whole-home remodel post",
+      "link": "https://business.facebook.com/latest/inbox/all/?business_id=2196355177116373",
+      "priority": "fyi",
+      "suggested_reply": ""
+    },
+    {
+      "id": "sp-rhr-chamber-edh-welcome",
+      "client": "rhr",
+      "platform": "Chamber watch",
+      "from": "El Dorado Hills Chamber",
+      "summary": "Watching for the Chamber's welcome post for Virgil McKenzie / RHR (runs through Jan 31). Not up yet on Facebook as of 8:55 AM. Instagram was behind a login screen this run. When it posts, this item becomes a share draft for Jack's approval.",
+      "received_at": "2026-12-08T08:55:00-08:00",
+      "post": "",
+      "link": "https://www.facebook.com/eldoradohillschamber",
+      "priority": "fyi",
+      "suggested_reply": ""
+    }
   ]
 }

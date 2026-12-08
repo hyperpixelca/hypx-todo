@@ -9,12 +9,13 @@
       "client": "bella_bru",
       "platform": "IG DM",
       "from": "Sel V.",
-      "summary": "STORY MENTION: mentioned Bella Bru in their story (Mon 12:44 PM). The inbox preview only says \"sent an attachment.\"",
+      "summary": "Sel V. mentioned Bella Bru in their Instagram story on Mon Dec 7, 12:44 PM.",
       "received_at": "2026-12-07T12:44:00-08:00",
       "post": "",
       "link": "https://business.facebook.com/latest/inbox/all/?business_id=1721229857944824",
       "priority": "low_value",
-      "suggested_reply": "Thank you so much for the shoutout! We love having you at Bella Bru."
+      "suggested_reply": "Thank you so much for the shoutout! We love having you at Bella Bru.",
+      "type": "story_mention"
     },
     {
       "id": "sp-bb-igdm-laron-bailey-20261207",

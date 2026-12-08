@@ -115,6 +115,8 @@ Read it with `tools/read_social_state.sh` (full JSON), `tools/read_social_state.
 6. If `status.v == "Escalated to Jack"` keep the item `escalated: true` with an empty draft. Once the notes contain Joe's direction, draft a response following it, set `escalated: false`, and keep the same id.
 7. Add new items from today's scan with new stable ids. Set `date` to today (PT) and refresh `updated_at`.
 
+**Escalated checkbox (V1.2):** every item in the red "Escalated - waiting on Joe" section has a done checkbox that saves the same `done` field (`done.v = true`). For an escalated item, the page counts `done.v == true` as completed even if the item is also flagged `"edited": true`. Bots: drop an escalated item when `done.v == true` (escalated items do not follow the edited-review exception once checked off in the red box).
+
 Page behavior for completed items: they are hidden by default, and the "Show completed" toggle (per browser) shows them struck through.
 
 ## Saving mechanism (same as the HyPx To-Do page)

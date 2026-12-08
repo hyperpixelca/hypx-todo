@@ -78,10 +78,12 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:0}
 .stale{color:var(--warn);font-weight:650}
 .note{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:13px;margin-bottom:14px}
 @media (min-width:720px){main{padding:30px 22px 80px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cols label.f{margin-top:10px}}
+.appnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.appnav a{display:inline-block;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:650;font-size:13px;line-height:1.2;border-radius:9px;padding:8px 11px}.appnav a.on{background:var(--accent);border-color:var(--accent);color:#fff}
 </style>
 </head>
 <body>
 <main id="app">
+<nav class="appnav" aria-label="HyPx apps"><a href="https://hyperpixelca.github.io/hypx-todo/">HyPx To-Do</a><a href="https://cursor.com/canvas/store-5d0a69c8-0740-4c83-b781-8bbf520affe3/64dc5ac8-3a92-43ab-912c-22c915737499" target="_blank" rel="noopener">Monthly Delivery Tracker</a><a class="on" aria-current="page" href="https://hyperpixelca.github.io/hypx-todo/social/">Daily Social Checklist</a><a href="https://hyperpixelca.github.io/previews/queue/">Social Queue Calendar</a></nav>
 <h1>Daily Social Media Checklist</h1>
 <p class="sub" id="date">Loading...</p>
 <div class="note" id="exnote" hidden>This page is showing EXAMPLE items only (clearly labeled). Social Publisher and Reviews Bot replace them with the day's real items. Nothing here posts or sends anything.</div>
@@ -213,6 +215,9 @@ function statusOf(it){const s=cur(it.id,"status");if(s!==undefined)return s;
  const k=slug(it.status);if(k in RMAP)return RMAP[k];return k==="edited_review"?"":(it.status||"")}
 function effStatus(it){const s=statusOf(it);return isEdited(it)&&s!=="Escalated to Jack"?"Edited review":s}
 function isEsc(it){const s=cur(it.id,"status");if(s===undefined)return it.escalated===true||it.status==="Escalated to Jack";return s==="Escalated to Jack"}
+// Escalated checkbox (V1.2): uses the same "done" state field as the Social Inbox checkbox, so bots read it the same way.
+function escDone(it){return cur(it.id,"done")===true}
+function isEscFin(it){return escDone(it)||statusOf(it)==="Replied"||statusOf(it)==="Skip"}
 function isFin(it){if(isEdited(it))return false;if(it.kind==="social")return cur(it.id,"done")===true;const s=statusOf(it);return s==="Replied"||s==="Skip"||cur(it.id,"done")===true}
 
 // ---------- render ----------
@@ -238,14 +243,15 @@ function card(it,inEsc){
   ${notesBox(it,"Notes (optional)")}</div>`}
  // review
  const lowStars=+it.stars<=2;
- return `<div class="card${fin?" fin":""}"><div class="main">
+ const head=inEsc?`<div class="top"><input type="checkbox" data-escdone="${esc(it.id)}" ${escDone(it)?"checked":""} aria-label="Done (escalated)"><div class="main">`:`<div class="main">`;
+ return `<div class="card${fin||(inEsc&&escDone(it))?" fin":""}">${head}
   <div class="line1">${inEsc&&c?`<span class="tag cl">${esc(c.short)}</span>`:""}${stars(it.stars)}<span class="tag">${esc(it.platform||"")}</span>${it.location?`<span class="tag">${esc(it.location)}</span>`:""}<span class="who">${esc(it.reviewer||"")}</span>${tagsFor(it)}${isEdited(it)?`<span class="tag ed">EDITED REVIEW</span>`:""}${inEsc&&it.escalation_reason?`<span class="tag need">${esc(it.escalation_reason)}</span>`:""}</div>
   ${it.review_text?`<div class="rtext">&ldquo;${esc(it.review_text)}&rdquo;</div>`:""}
-  ${isEdited(it)?`<div class="ednote">The customer edited this review after we replied.${it.previous_review_text?` Earlier review: &ldquo;${esc(it.previous_review_text)}&rdquo;`:""}${it.our_reply_text?` Our reply: &ldquo;${esc(it.our_reply_text)}&rdquo;`:""} "${inEsc?"Joe weighs in first.":"Check the draft still fits."}</div>`:""}
+  ${isEdited(it)?`<div class="ednote">The customer edited this review after we replied.${it.previous_review_text?` Earlier review: &ldquo;${esc(it.previous_review_text)}&rdquo;`:""}${it.our_reply_text?` Our reply: &ldquo;${esc(it.our_reply_text)}&rdquo;`:""} ${inEsc?"Joe weighs in first.":"Check the draft still fits."}</div>`:""}
   <div class="d">${esc(it.date||"")}${safeUrl(it.link)?` &middot; <span class="lk"><a href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener">Open review</a></span>`:""}</div></div>
   ${inEsc?`<div class="nodraft">Escalated - no draft until Joe weighs in.</div>`:replyBox(it)}
   <label class="f">Status</label>${statusSeg(it,RSTATUSES)}
-  ${notesBox(it,inEsc?"Joe's direction / notes for the bot":"Notes for the bot")}</div>`}
+  ${notesBox(it,inEsc?"Joe's direction / notes for the bot":"Notes for the bot")}</div>${inEsc?"</div>":""}`}
 function group(c,list,inEsc){const open=list.filter(i=>!isFin(i)).length;
  const shown=showDone?list:list.filter(i=>!isFin(i)||kept.has(i.id));
  const lg=`<span class="logo" style="--lb:${c.brand.logoBg}"><img src="${c.brand.logo}" alt="${esc(c.short)} logo" style="height:${c.brand.h}px"></span>`;
@@ -264,14 +270,14 @@ function render(){deferRender=false;
  $("exnote").hidden=!all.length||!all.every(i=>i.example);
  let h="";
  // escalated
- const escShown=showDone?esc_:esc_.filter(i=>!isFin(i)||kept.has(i.id));
+ const escShown=showDone?esc_:esc_.filter(i=>!isEscFin(i)||kept.has(i.id));
  h+=`<section class="panel esc"><h2>Escalated - waiting on Joe</h2><p class="meta">Negative, legal, medical or safety items. No draft until Joe weighs in. Write the direction in the box, then mark Replied or Skip when it is handled.</p>
  ${escShown.length?escShown.map(i=>card(i,true)).join(""):`<div class="empty">Nothing escalated today.</div>`}</section>`;
  const sec=(title,k,list,inEsc)=>`<section class="panel"><h2>${title}</h2>${secMeta(DATA[k],k)}${CLIENTS.map(c=>group(c,list.filter(i=>keyOf(i.client)===c.key),false)).join("")}${list.some(i=>!keyOf(i.client))?`<div class="empty">Some items have an unknown client and are not shown. Check the data file.</div>`:""}</section>`;
  h+=sec("Social Inbox","social",soc);
  h+=sec("Reviews","reviews",rev);
  $("out").innerHTML=h;
- const fin=all.filter(isFin).length;
+ const fin=all.filter(i=>isEsc(i)?isEscFin(i):isFin(i)).length;
  $("count").textContent=`${all.length-fin} open, ${fin} completed`;
  $("toggleDone").textContent=showDone?"Hide completed":"Show completed";$("toggleDone").classList.toggle("on",showDone);
  $("syncBtn").innerHTML=token()?"&#9881; Sync":"&#9881; Connect sync"}
@@ -279,6 +285,7 @@ function render(){deferRender=false;
 // ---------- events ----------
 document.addEventListener("change",e=>{const t=e.target;
  if(t.dataset&&t.dataset.done!==undefined&&t.type==="checkbox")set(t.dataset.done,"done",t.checked);
+ else if(t.dataset&&t.dataset.escdone!==undefined&&t.type==="checkbox"){set(t.dataset.escdone,"done",t.checked)}
  else if(t.tagName==="TEXTAREA"&&t.dataset.f){set(t.dataset.id,t.dataset.f,t.value,true);if(deferRender){render()}}});
 let inT=null;
 document.addEventListener("input",e=>{const t=e.target;if(t.tagName==="TEXTAREA"&&t.dataset.f){clearTimeout(inT);inT=setTimeout(()=>set(t.dataset.id,t.dataset.f,t.value,true),900)}});

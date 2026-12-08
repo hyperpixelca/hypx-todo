@@ -2,12 +2,77 @@
   "schema_version": 1,
   "date": "2026-12-08",
   "updated_by": "Reviews Bot",
-  "updated_at": "2026-12-08T14:30:00-08:00",
+  "updated_at": "2026-12-08T14:10:00-08:00",
   "items": [
-    {"id":"ex-rv-bb-google-001","example":true,"client":"bella_bru","location":"Main cafe","platform":"Google","stars":5,"reviewer":"Example Reviewer A","date":"2026-12-07","link":"https://business.google.com/","review_text":"EXAMPLE: Best latte in town and super friendly staff.","draft_response":"EXAMPLE draft: Thank you so much! We are so glad you enjoyed your latte. See you again soon!","escalated":false},
-    {"id":"ex-rv-bb-yelp-002","example":true,"client":"bella_bru","location":"Main cafe","platform":"Yelp","stars":4,"reviewer":"Example Reviewer B","date":"2026-12-06","link":"https://biz.yelp.com/","review_text":"EXAMPLE: Great pastries, a bit of a wait at the counter.","draft_response":"EXAMPLE draft: Thank you for the kind words and for your patience. We are working to speed things up.","escalated":false},
-    {"id":"ex-rv-el-google-003","example":true,"client":"east_lawn","location":"Example location","platform":"Google","stars":5,"reviewer":"Example Reviewer C","date":"2026-12-07","link":"https://business.google.com/","review_text":"EXAMPLE: The team was kind and caring during a hard time.","draft_response":"EXAMPLE draft: Thank you for sharing this. It is an honor to serve families, and our thoughts are with you.","escalated":false},
-    {"id":"ex-rv-rhr-google-004","example":true,"client":"rhr","location":"Sacramento","platform":"Google","stars":5,"reviewer":"Example Reviewer D","date":"2026-12-05","link":"https://business.google.com/","review_text":"EXAMPLE: Our bathroom remodel came out beautifully.","draft_response":"EXAMPLE draft: Thank you! We loved working on your bathroom and are thrilled you love the result.","escalated":false},
-    {"id":"ex-rv-smf-google-005","example":true,"client":"sactomofo","location":"","platform":"Google","stars":2,"reviewer":"Example Reviewer E","date":"2026-12-07","link":"https://business.google.com/","review_text":"EXAMPLE: A negative review that would be escalated to Jack before any reply is drafted.","draft_response":"","escalated":true,"escalation_reason":"Negative"}
+    {
+      "id": "rev-yelp-bella_natomas-sholin-d-2026-11-10",
+      "client": "bella_bru",
+      "location": "Natomas",
+      "platform": "Yelp",
+      "stars": 1,
+      "reviewer": "Sholin D.",
+      "date": "2026-11-10",
+      "link": "https://www.yelp.com/biz/bella-bru-cafe-sacramento-3?sort_by=date_desc",
+      "review_text": "1-star with a serious incident claim. Not visible on Yelp since mid-Nov.",
+      "draft_response": "",
+      "escalated": true,
+      "escalation_reason": "Safety",
+      "notes": "Waiting on Jack's decision (suggested: check with Liz first)."
+    },
+    {
+      "id": "rev-google-bella_natomas-maye-bain-2026-12-07",
+      "client": "bella_bru",
+      "location": "Natomas",
+      "platform": "Google",
+      "stars": 5,
+      "reviewer": "Maye Bain",
+      "date": "2026-12-07",
+      "link": "https://www.google.com/maps?cid=14881516972913382726",
+      "review_text": "Delicious food and a pleasant atmosphere.",
+      "draft_response": "Thank you, Maye! We're so glad you loved the food and the atmosphere. Hope to see you and your friends and family again soon!",
+      "escalated": false
+    },
+    {
+      "id": "rev-google-bella_carmichael-jesse-charlton-edited-2026-12-01",
+      "client": "bella_bru",
+      "location": "Carmichael",
+      "platform": "Google",
+      "stars": 5,
+      "reviewer": "Jesse Charlton",
+      "date": "2026-12-01",
+      "link": "https://www.google.com/maps?cid=1422027854800475654",
+      "review_text": "Edited review (mentions black plastic lids). Our reply was written before the edit.",
+      "draft_response": "",
+      "escalated": false,
+      "notes": "Joe or Jack: want a fresh reply to the edited text? Mark Skip if not."
+    },
+    {
+      "id": "rev-google-bella_carmichael-julie-reardon-edited-2026-11",
+      "client": "bella_bru",
+      "location": "Carmichael",
+      "platform": "Google",
+      "stars": 5,
+      "reviewer": "Julie Reardon",
+      "date": "2026-11-15",
+      "link": "https://www.google.com/maps?cid=1422027854800475654",
+      "review_text": "Edited review (regular for years). Our reply was written before the edit. Edit date is approximate.",
+      "draft_response": "",
+      "escalated": false,
+      "notes": "Joe or Jack: want a fresh reply to the edited text? Mark Skip if not."
+    },
+    {
+      "id": "rev-google-eastlawn_elk-gloria-piedra-2026-12-04",
+      "client": "east_lawn",
+      "location": "Elk Grove",
+      "platform": "Google",
+      "stars": 5,
+      "reviewer": "Gloria Piedra",
+      "date": "2026-12-04",
+      "link": "https://www.google.com/maps?cid=9665275390701806190",
+      "review_text": "Thanks Cherokee Memorial Cemetery for placing her mother's headstone.",
+      "draft_response": "Thank you, Gloria. It was our privilege to help, and we're here whenever you need us.",
+      "escalated": false,
+      "notes": "Review names another cemetery. Check with Andrea before replying."
+    }
   ]
 }

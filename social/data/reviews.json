@@ -2,7 +2,7 @@
   "schema_version": 1,
   "date": "2026-12-08",
   "updated_by": "Reviews Bot",
-  "updated_at": "2026-12-08T14:10:00-08:00",
+  "updated_at": "2026-12-08T14:05:00-08:00",
   "items": [
     {
       "id": "rev-yelp-bella_natomas-sholin-d-2026-11-10",
@@ -17,7 +17,7 @@
       "draft_response": "",
       "escalated": true,
       "escalation_reason": "Safety",
-      "notes": "Waiting on Jack's decision (suggested: check with Liz first)."
+      "notes": "Waiting on Joe (suggested: check with Liz first)."
     },
     {
       "id": "rev-google-bella_natomas-maye-bain-2026-12-07",
@@ -44,7 +44,8 @@
       "review_text": "Edited review (mentions black plastic lids). Our reply was written before the edit.",
       "draft_response": "",
       "escalated": false,
-      "notes": "Joe or Jack: want a fresh reply to the edited text? Mark Skip if not."
+      "notes": "Joe or Jack: want a fresh reply to the edited text? Mark Skip if not.",
+      "edited": true
     },
     {
       "id": "rev-google-bella_carmichael-julie-reardon-edited-2026-11",
@@ -58,7 +59,8 @@
       "review_text": "Edited review (regular for years). Our reply was written before the edit. Edit date is approximate.",
       "draft_response": "",
       "escalated": false,
-      "notes": "Joe or Jack: want a fresh reply to the edited text? Mark Skip if not."
+      "notes": "Joe or Jack: want a fresh reply to the edited text? Mark Skip if not.",
+      "edited": true
     },
     {
       "id": "rev-google-eastlawn_elk-gloria-piedra-2026-12-04",

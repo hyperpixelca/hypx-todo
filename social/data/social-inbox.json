@@ -1,9 +1,22 @@
 {
   "schema_version": 1,
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "updated_by": "Social Publisher",
-  "updated_at": "2026-12-08T14:20:00-08:00",
+  "updated_at": "2026-12-09T08:56:50-08:00",
   "items": [
+    {
+      "id": "sp-bb-igdm-dev-20261208",
+      "client": "bella_bru",
+      "platform": "IG DM",
+      "from": "Dev",
+      "summary": "Dev mentioned Bella Bru in their Instagram story on Tue Dec 8, 12:18 PM. The same thread has earlier story mentions from Aug 24, 2025 and May 30, 2026. The page has not replied.",
+      "received_at": "2026-12-08T12:18:00-08:00",
+      "post": "",
+      "link": "https://business.facebook.com/latest/inbox/all/?business_id=1721229857944824",
+      "priority": "low_value",
+      "suggested_reply": "Thanks so much for the shoutout, Dev! We love having you at Bella Bru.",
+      "type": "story_mention"
+    },
     {
       "id": "sp-bb-igdm-sel-valverio-20261207",
       "client": "bella_bru",
@@ -31,6 +44,19 @@
       "type": "story_mention"
     },
     {
+      "id": "sp-el-fbcom-guy-stork-20261208",
+      "client": "east_lawn",
+      "platform": "FB comment",
+      "from": "Guy S.",
+      "summary": "Positive comment, bold and unread: \"East lawn and mortuary and cemeteries have very well trained staff and they do a really good job of keeping their properties maintain so thank you East lawn\". Tue Dec 8. The page has not replied.",
+      "received_at": "2026-12-08T12:00:00-08:00",
+      "post": "Late autumn sunlight, East Lawn Sierra Hills post",
+      "link": "https://business.facebook.com/latest/inbox/all/?asset_id=107192355997322",
+      "priority": "fyi",
+      "suggested_reply": "Thank you, Guy! We're glad our team and grounds made such a good impression.",
+      "type": "comment"
+    },
+    {
       "id": "sp-el-fbcom-page-reply-lizeth-20261207",
       "client": "east_lawn",
       "platform": "FB comment",
@@ -41,6 +67,19 @@
       "link": "https://business.facebook.com/latest/inbox/all/?asset_id=107192355997322",
       "priority": "fyi",
       "suggested_reply": ""
+    },
+    {
+      "id": "sp-rhr-fbmsg-emma-johnson-20261208",
+      "client": "rhr",
+      "platform": "FB message",
+      "from": "Emma J.",
+      "summary": "Sales pitch offering social media management, post design, reels and video editing, plus a few free sample designs. Tue Dec 8, 1:43 PM. The page has not replied.",
+      "received_at": "2026-12-08T13:43:00-08:00",
+      "post": "",
+      "link": "https://business.facebook.com/latest/inbox/all/?business_id=2196355177116373",
+      "priority": "low_value",
+      "suggested_reply": "",
+      "type": "dm"
     },
     {
       "id": "sp-rhr-fbcom-amanda-beltz-saltillo-20261207",
@@ -71,8 +110,8 @@
       "client": "rhr",
       "platform": "Chamber watch",
       "from": "El Dorado Hills Chamber",
-      "summary": "Watching for the Chamber's welcome post for Virgil McKenzie / RHR (runs through Jan 31). Not up yet on Facebook as of 8:55 AM. Instagram was behind a login screen this run. When it posts, this item becomes a share draft for Jack's approval.",
-      "received_at": "2026-12-08T08:55:00-08:00",
+      "summary": "Watching for the Chamber's welcome post for Virgil McKenzie / RHR (runs through Jan 31). Not up yet on Facebook or Instagram as of Wed Dec 9, 8:56 AM PT. Recent Chamber welcomes are for other businesses (Izzy Pack on Dec 7, Spring Pilates on Dec 4). When it posts, this item becomes a share draft for Jack's approval.",
+      "received_at": "2026-12-09T08:56:00-08:00",
       "post": "",
       "link": "https://www.facebook.com/eldoradohillschamber",
       "priority": "fyi",

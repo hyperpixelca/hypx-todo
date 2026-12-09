@@ -2,7 +2,7 @@
   "schema_version": 1,
   "date": "2026-12-09",
   "updated_by": "Social Publisher",
-  "updated_at": "2026-12-09T08:56:50-08:00",
+  "updated_at": "2026-12-09T20:46:12Z",
   "items": [
     {
       "id": "sp-bb-igdm-dev-20261208",
@@ -12,7 +12,7 @@
       "summary": "Dev mentioned Bella Bru in their Instagram story on Tue Dec 8, 12:18 PM. The same thread has earlier story mentions from Aug 24, 2025 and May 30, 2026. The page has not replied.",
       "received_at": "2026-12-08T12:18:00-08:00",
       "post": "",
-      "link": "https://business.facebook.com/latest/inbox/all/?business_id=1721229857944824",
+      "link": "https://business.facebook.com/latest/inbox/all/?asset_id=184807715199&business_id=1721229857944824&mailbox_id=184807715199&selected_item_id=340282366841710301244260032672052717302&thread_type=IG_MESSAGE",
       "priority": "low_value",
       "suggested_reply": "Thanks so much for the shoutout, Dev! We love having you at Bella Bru.",
       "type": "story_mention"
@@ -25,7 +25,7 @@
       "summary": "Sel V. mentioned Bella Bru in their Instagram story on Mon Dec 7, 12:44 PM.",
       "received_at": "2026-12-07T12:44:00-08:00",
       "post": "",
-      "link": "https://business.facebook.com/latest/inbox/all/?business_id=1721229857944824",
+      "link": "https://business.facebook.com/latest/inbox/all/?asset_id=184807715199&business_id=1721229857944824&mailbox_id=184807715199&selected_item_id=340282366841710301244258369698019707039&thread_type=IG_MESSAGE",
       "priority": "low_value",
       "suggested_reply": "Thank you so much for the shoutout! We love having you at Bella Bru.",
       "type": "story_mention"
@@ -38,7 +38,7 @@
       "summary": "Laron B. mentioned Bella Bru in their Instagram story on Mon Dec 7, 9:17 AM. He is a repeat mentioner (6 story mentions since Apr 2025), with no replies from Bella Bru yet.",
       "received_at": "2026-12-07T09:17:00-08:00",
       "post": "",
-      "link": "https://business.facebook.com/latest/inbox/all/?business_id=1721229857944824",
+      "link": "https://business.facebook.com/latest/inbox/all/?asset_id=184807715199&business_id=1721229857944824&mailbox_id=184807715199&selected_item_id=340282366841710301244259923819743602534&thread_type=IG_MESSAGE",
       "priority": "low_value",
       "suggested_reply": "Thanks so much for the shoutout, Laron! We always love seeing you at Bella Bru.",
       "type": "story_mention"
@@ -51,7 +51,7 @@
       "summary": "Positive comment, bold and unread: \"East lawn and mortuary and cemeteries have very well trained staff and they do a really good job of keeping their properties maintain so thank you East lawn\". Tue Dec 8. The page has not replied.",
       "received_at": "2026-12-08T12:00:00-08:00",
       "post": "Late autumn sunlight, East Lawn Sierra Hills post",
-      "link": "https://business.facebook.com/latest/inbox/all/?asset_id=107192355997322",
+      "link": "https://business.facebook.com/latest/inbox/facebook?asset_id=107192355997322&mailbox_id=107192355997322&selected_item_id=29403584635931372&thread_type=FB_PAGE_POST",
       "priority": "fyi",
       "suggested_reply": "Thank you, Guy! We're glad our team and grounds made such a good impression.",
       "type": "comment"
@@ -64,7 +64,7 @@
       "summary": "Our own reply to Lizeth M.: \"So glad you could make it out!\" Her comment was reported Dec 7. No action needed.",
       "received_at": "2026-12-07T18:00:00-08:00",
       "post": "Luminary Remembrance Program post",
-      "link": "https://business.facebook.com/latest/inbox/all/?asset_id=107192355997322",
+      "link": "https://business.facebook.com/latest/inbox/facebook?asset_id=107192355997322&mailbox_id=107192355997322&selected_item_id=29381203214836181&thread_type=FB_PAGE_POST",
       "priority": "fyi",
       "suggested_reply": ""
     },
@@ -76,7 +76,7 @@
       "summary": "Sales pitch offering social media management, post design, reels and video editing, plus a few free sample designs. Tue Dec 8, 1:43 PM. The page has not replied.",
       "received_at": "2026-12-08T13:43:00-08:00",
       "post": "",
-      "link": "https://business.facebook.com/latest/inbox/all/?business_id=2196355177116373",
+      "link": "https://business.facebook.com/latest/inbox/all/?asset_id=186116025108545&business_id=2196355177116373&mailbox_id=186116025108545&selected_item_id=61596063516476&thread_type=FB_MESSAGE",
       "priority": "low_value",
       "suggested_reply": "",
       "type": "dm"
@@ -89,7 +89,7 @@
       "summary": "Thumbs-up emoji comment.",
       "received_at": "2026-12-07T21:00:00-08:00",
       "post": "Saltillo tile deck post",
-      "link": "https://business.facebook.com/latest/inbox/all/?business_id=2196355177116373",
+      "link": "https://business.facebook.com/latest/inbox/facebook?asset_id=186116025108545&business_id=2196355177116373&mailbox_id=186116025108545&selected_item_id=2937081100012010&thread_type=FB_PAGE_POST",
       "priority": "low_value",
       "suggested_reply": "Thanks, Amanda! That Saltillo tile turned out beautiful."
     },
@@ -101,7 +101,7 @@
       "summary": "Our own comment: \"Such a fantastic project!\" No action needed.",
       "received_at": "2026-12-07T15:00:00-08:00",
       "post": "Whole-home remodel post",
-      "link": "https://business.facebook.com/latest/inbox/all/?business_id=2196355177116373",
+      "link": "https://business.facebook.com/latest/inbox/facebook?asset_id=186116025108545&business_id=2196355177116373&mailbox_id=186116025108545&selected_item_id=2948980808822039&thread_type=FB_PAGE_POST",
       "priority": "fyi",
       "suggested_reply": ""
     },

@@ -1,23 +1,21 @@
 {
   "schema_version": 1,
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "updated_by": "Reviews Bot",
-  "updated_at": "2026-12-08T14:05:00-08:00",
+  "updated_at": "2026-12-09T08:45:00-08:00",
   "items": [
     {
-      "id": "rev-yelp-bella_natomas-sholin-d-2026-11-10",
+      "id": "rev-google-bella_natomas-brian-hopper-2026-12-08",
       "client": "bella_bru",
       "location": "Natomas",
-      "platform": "Yelp",
-      "stars": 1,
-      "reviewer": "Sholin D.",
-      "date": "2026-11-10",
-      "link": "https://www.yelp.com/biz/bella-bru-cafe-sacramento-3?sort_by=date_desc",
-      "review_text": "1-star with a serious incident claim. Not visible on Yelp since mid-Nov.",
-      "draft_response": "",
-      "escalated": true,
-      "escalation_reason": "Safety",
-      "notes": "Waiting on Joe (suggested: check with Liz first)."
+      "platform": "Google",
+      "stars": 5,
+      "reviewer": "Brian Hopper",
+      "date": "2026-12-08",
+      "link": "https://www.google.com/maps?cid=14881516972913382726",
+      "review_text": "Ratings only (Food 5, Service 5).",
+      "draft_response": "Thank you, Brian! We're glad you enjoyed the food and the service. We hope to see you again soon!",
+      "escalated": false
     },
     {
       "id": "rev-google-bella_natomas-maye-bain-2026-12-07",

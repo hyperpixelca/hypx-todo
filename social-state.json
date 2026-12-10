@@ -59,6 +59,10 @@
    }
   },
   "sp-el-fbcom-guy-stork-20261208": {
+   "status": {
+    "v": "approved_to_post",
+    "at": "2026-12-10T17:15:21.112Z"
+   },
    "reply": {
     "v": "Thank you, Guy! We're glad our team and grounds made such a good impression.",
     "at": "2026-12-10T17:15:21.112Z"
@@ -66,10 +70,12 @@
    "approved_at": {
     "v": "2026-12-10T17:15:21.112Z",
     "at": "2026-12-10T17:15:21.112Z"
-   },
-   "status": {
-    "v": "approved_to_post",
-    "at": "2026-12-10T17:15:21.112Z"
+   }
+  },
+  "sp-el-fbcom-page-reply-lizeth-20261207": {
+   "done": {
+    "v": true,
+    "at": "2026-12-10T17:16:15.525Z"
    }
   }
  }

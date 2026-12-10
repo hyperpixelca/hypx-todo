@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "updated_by": "Social Publisher",
-  "updated_at": "2026-12-09T20:46:12Z",
+  "updated_at": "2026-12-10T08:58:00-08:00",
   "items": [
     {
       "id": "sp-bb-igdm-dev-20261208",
@@ -110,12 +110,38 @@
       "client": "rhr",
       "platform": "Chamber watch",
       "from": "El Dorado Hills Chamber",
-      "summary": "Watching for the Chamber's welcome post for Virgil McKenzie / RHR (runs through Jan 31). Not up yet on Facebook or Instagram as of Wed Dec 9, 8:56 AM PT. Recent Chamber welcomes are for other businesses (Izzy Pack on Dec 7, Spring Pilates on Dec 4). When it posts, this item becomes a share draft for Jack's approval.",
+      "summary": "Chamber welcome post: not up yet (checked Dec 10; newest Chamber posts welcome other members).",
       "received_at": "2026-12-09T08:56:00-08:00",
       "post": "",
       "link": "https://www.facebook.com/eldoradohillschamber",
       "priority": "fyi",
       "suggested_reply": ""
+    },
+    {
+      "id": "sp-bb-fbcom-eugene-gerhart-20261209",
+      "client": "bella_bru",
+      "platform": "FB comment",
+      "from": "Eugene G.",
+      "summary": "Favorite eatery (heart emojis)",
+      "received_at": "2026-12-09T16:50:00-08:00",
+      "post": "Give your lunch break something to look forward to",
+      "link": "https://business.facebook.com/latest/inbox/facebook?asset_id=184807715199&business_id=1721229857944824&mailbox_id=184807715199&selected_item_id=10168419598650200&thread_type=FB_PAGE_POST",
+      "type": "comment",
+      "priority": "low_value",
+      "suggested_reply": "Thank you, Eugene! We love having you. See you soon!"
+    },
+    {
+      "id": "sp-bb-fbcom-melanie-bell-20261209",
+      "client": "bella_bru",
+      "platform": "FB comment",
+      "from": "Melanie B.",
+      "summary": "Bella Bru!! It's always a treat when we're in Natomas! (purple hearts)",
+      "received_at": "2026-12-09T18:50:00-08:00",
+      "post": "Give your lunch break something to look forward to",
+      "link": "https://business.facebook.com/latest/inbox/facebook?asset_id=184807715199&business_id=1721229857944824&mailbox_id=184807715199&selected_item_id=10168419598650200&thread_type=FB_PAGE_POST",
+      "type": "comment",
+      "priority": "fyi",
+      "suggested_reply": "Thank you, Melanie! Natomas is lucky to have you. Come see us again soon!"
     }
   ]
 }

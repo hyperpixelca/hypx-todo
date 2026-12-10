@@ -105,6 +105,10 @@
    }
   },
   "rev-google-bella_natomas-brian-hopper-2026-12-08": {
+   "status": {
+    "v": "approved_to_post",
+    "at": "2026-12-10T17:17:10.208Z"
+   },
    "reply": {
     "v": "Thank you, Brian! We're glad you enjoyed the food and the service. We hope to see you again soon!",
     "at": "2026-12-10T17:17:10.208Z"
@@ -112,10 +116,12 @@
    "approved_at": {
     "v": "2026-12-10T17:17:10.208Z",
     "at": "2026-12-10T17:17:10.208Z"
-   },
+   }
+  },
+  "rev-google-bella_carmichael-jesse-charlton-edited-2026-12-01": {
    "status": {
-    "v": "approved_to_post",
-    "at": "2026-12-10T17:17:10.208Z"
+    "v": "",
+    "at": "2026-12-10T17:17:36.315Z"
    }
   }
  }

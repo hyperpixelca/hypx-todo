@@ -13,6 +13,10 @@
    }
   },
   "sp-bb-fbcom-eugene-gerhart-20261209": {
+   "status": {
+    "v": "approved_to_post",
+    "at": "2026-12-10T17:14:07.685Z"
+   },
    "reply": {
     "v": "Thank you, Eugene! We love having you. See you soon!",
     "at": "2026-12-10T17:14:07.685Z"
@@ -20,10 +24,12 @@
    "approved_at": {
     "v": "2026-12-10T17:14:07.685Z",
     "at": "2026-12-10T17:14:07.685Z"
-   },
-   "status": {
-    "v": "approved_to_post",
-    "at": "2026-12-10T17:14:07.685Z"
+   }
+  },
+  "sp-bb-igdm-sel-valverio-20261207": {
+   "done": {
+    "v": true,
+    "at": "2026-12-10T17:14:29.129Z"
    }
   }
  }

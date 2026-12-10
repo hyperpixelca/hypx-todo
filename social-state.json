@@ -91,6 +91,10 @@
    }
   },
   "sp-rhr-fbcom-amanda-beltz-saltillo-20261207": {
+   "status": {
+    "v": "approved_to_post",
+    "at": "2026-12-10T17:16:56.777Z"
+   },
    "reply": {
     "v": "Thanks, Amanda! That Saltillo tile turned out beautiful.",
     "at": "2026-12-10T17:16:56.777Z"
@@ -98,10 +102,20 @@
    "approved_at": {
     "v": "2026-12-10T17:16:56.777Z",
     "at": "2026-12-10T17:16:56.777Z"
+   }
+  },
+  "rev-google-bella_natomas-brian-hopper-2026-12-08": {
+   "reply": {
+    "v": "Thank you, Brian! We're glad you enjoyed the food and the service. We hope to see you again soon!",
+    "at": "2026-12-10T17:17:10.208Z"
+   },
+   "approved_at": {
+    "v": "2026-12-10T17:17:10.208Z",
+    "at": "2026-12-10T17:17:10.208Z"
    },
    "status": {
     "v": "approved_to_post",
-    "at": "2026-12-10T17:16:56.777Z"
+    "at": "2026-12-10T17:17:10.208Z"
    }
   }
  }

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "updated_by": "Reviews Bot",
-  "updated_at": "2026-12-09T08:45:00-08:00",
+  "updated_at": "2026-12-10T08:50:00-08:00",
   "items": [
     {
       "id": "rev-google-bella_natomas-brian-hopper-2026-12-08",
@@ -73,6 +73,32 @@
       "draft_response": "Thank you, Gloria. It was our privilege to help, and we're here whenever you need us.",
       "escalated": false,
       "notes": "Review names another cemetery. Check with Andrea before replying."
+    },
+    {
+      "id": "rev-google-bella_natomas-ana-vola2-2026-12-09",
+      "client": "bella_bru",
+      "location": "Natomas",
+      "platform": "Google",
+      "stars": 5,
+      "reviewer": "Ana Vola2",
+      "date": "2026-12-09",
+      "link": "https://www.google.com/maps?cid=14881516972913382726",
+      "review_text": "Another favorite spot. Excellent service and tasty food.",
+      "draft_response": "Thank you, Ana! We're so happy Bella Bru is one of your favorite spots. Thanks for the kind words about our team. See you again soon!",
+      "escalated": false
+    },
+    {
+      "id": "rev-google-bella_carmichael-dan-leemann-2026-12-09",
+      "client": "bella_bru",
+      "location": "Carmichael",
+      "platform": "Google",
+      "stars": 5,
+      "reviewer": "Dan Leemann",
+      "date": "2026-12-09",
+      "link": "https://www.google.com/maps?cid=1422027854800475654",
+      "review_text": "Nicely furnished and organized, good food quality, excellent pricing, nice staff.",
+      "draft_response": "Thank you, Dan! We're glad you enjoyed the food and the space, and we work hard to keep prices friendly. We'll pass your kind words on to the team. See you next time!",
+      "escalated": false
     }
   ]
 }

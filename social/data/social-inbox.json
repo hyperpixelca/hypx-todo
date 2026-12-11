@@ -1,48 +1,9 @@
 {
   "schema_version": 1,
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "updated_by": "Social Publisher",
-  "updated_at": "2026-12-10T08:58:00-08:00",
+  "updated_at": "2026-12-11T09:00:00-08:00",
   "items": [
-    {
-      "id": "sp-bb-igdm-dev-20261208",
-      "client": "bella_bru",
-      "platform": "IG DM",
-      "from": "Dev",
-      "summary": "Dev mentioned Bella Bru in their Instagram story on Tue Dec 8, 12:18 PM. The same thread has earlier story mentions from Aug 24, 2025 and May 30, 2026. The page has not replied.",
-      "received_at": "2026-12-08T12:18:00-08:00",
-      "post": "",
-      "link": "https://business.facebook.com/latest/inbox/all/?asset_id=184807715199&business_id=1721229857944824&mailbox_id=184807715199&selected_item_id=340282366841710301244260032672052717302&thread_type=IG_MESSAGE",
-      "priority": "low_value",
-      "suggested_reply": "Thanks so much for the shoutout, Dev! We love having you at Bella Bru.",
-      "type": "story_mention"
-    },
-    {
-      "id": "sp-bb-igdm-sel-valverio-20261207",
-      "client": "bella_bru",
-      "platform": "IG DM",
-      "from": "Sel V.",
-      "summary": "Sel V. mentioned Bella Bru in their Instagram story on Mon Dec 7, 12:44 PM.",
-      "received_at": "2026-12-07T12:44:00-08:00",
-      "post": "",
-      "link": "https://business.facebook.com/latest/inbox/all/?asset_id=184807715199&business_id=1721229857944824&mailbox_id=184807715199&selected_item_id=340282366841710301244258369698019707039&thread_type=IG_MESSAGE",
-      "priority": "low_value",
-      "suggested_reply": "Thank you so much for the shoutout! We love having you at Bella Bru.",
-      "type": "story_mention"
-    },
-    {
-      "id": "sp-bb-igdm-laron-bailey-20261207",
-      "client": "bella_bru",
-      "platform": "IG DM",
-      "from": "Laron B.",
-      "summary": "Laron B. mentioned Bella Bru in their Instagram story on Mon Dec 7, 9:17 AM. He is a repeat mentioner (6 story mentions since Apr 2025), with no replies from Bella Bru yet.",
-      "received_at": "2026-12-07T09:17:00-08:00",
-      "post": "",
-      "link": "https://business.facebook.com/latest/inbox/all/?asset_id=184807715199&business_id=1721229857944824&mailbox_id=184807715199&selected_item_id=340282366841710301244259923819743602534&thread_type=IG_MESSAGE",
-      "priority": "low_value",
-      "suggested_reply": "Thanks so much for the shoutout, Laron! We always love seeing you at Bella Bru.",
-      "type": "story_mention"
-    },
     {
       "id": "sp-el-fbcom-guy-stork-20261208",
       "client": "east_lawn",
@@ -57,31 +18,6 @@
       "type": "comment"
     },
     {
-      "id": "sp-el-fbcom-page-reply-lizeth-20261207",
-      "client": "east_lawn",
-      "platform": "FB comment",
-      "from": "East Lawn (page)",
-      "summary": "Our own reply to Lizeth M.: \"So glad you could make it out!\" Her comment was reported Dec 7. No action needed.",
-      "received_at": "2026-12-07T18:00:00-08:00",
-      "post": "Luminary Remembrance Program post",
-      "link": "https://business.facebook.com/latest/inbox/facebook?asset_id=107192355997322&mailbox_id=107192355997322&selected_item_id=29381203214836181&thread_type=FB_PAGE_POST",
-      "priority": "fyi",
-      "suggested_reply": ""
-    },
-    {
-      "id": "sp-rhr-fbmsg-emma-johnson-20261208",
-      "client": "rhr",
-      "platform": "FB message",
-      "from": "Emma J.",
-      "summary": "Sales pitch offering social media management, post design, reels and video editing, plus a few free sample designs. Tue Dec 8, 1:43 PM. The page has not replied.",
-      "received_at": "2026-12-08T13:43:00-08:00",
-      "post": "",
-      "link": "https://business.facebook.com/latest/inbox/all/?asset_id=186116025108545&business_id=2196355177116373&mailbox_id=186116025108545&selected_item_id=61596063516476&thread_type=FB_MESSAGE",
-      "priority": "low_value",
-      "suggested_reply": "",
-      "type": "dm"
-    },
-    {
       "id": "sp-rhr-fbcom-amanda-beltz-saltillo-20261207",
       "client": "rhr",
       "platform": "FB comment",
@@ -94,24 +30,12 @@
       "suggested_reply": "Thanks, Amanda! That Saltillo tile turned out beautiful."
     },
     {
-      "id": "sp-rhr-fbcom-page-whole-home-20261207",
-      "client": "rhr",
-      "platform": "FB comment",
-      "from": "Remarkable Home Remodeling (page)",
-      "summary": "Our own comment: \"Such a fantastic project!\" No action needed.",
-      "received_at": "2026-12-07T15:00:00-08:00",
-      "post": "Whole-home remodel post",
-      "link": "https://business.facebook.com/latest/inbox/facebook?asset_id=186116025108545&business_id=2196355177116373&mailbox_id=186116025108545&selected_item_id=2948980808822039&thread_type=FB_PAGE_POST",
-      "priority": "fyi",
-      "suggested_reply": ""
-    },
-    {
       "id": "sp-rhr-chamber-edh-welcome",
       "client": "rhr",
       "platform": "Chamber watch",
       "from": "El Dorado Hills Chamber",
-      "summary": "Chamber welcome post: not up yet (checked Dec 10; newest Chamber posts welcome other members).",
-      "received_at": "2026-12-09T08:56:00-08:00",
+      "summary": "Chamber welcome post not found yet. Facebook checked Dec 11 8:55 AM PT (newest posts: shop local, Love Local contest, Fire board swearing-in). Instagram logged out, unverified.",
+      "received_at": "2026-12-11T08:55:00-08:00",
       "post": "",
       "link": "https://www.facebook.com/eldoradohillschamber",
       "priority": "fyi",

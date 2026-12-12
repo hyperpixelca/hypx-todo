@@ -21,6 +21,17 @@
    "t": "Pay-per-call and rank-and-rent lead sites",
    "rank": 2,
    "tier": "top"
+  },
+  "3": {
+   "pick": "",
+   "pickAt": "",
+   "note": "this would be a free service that we use qas an ad for hyper pixel. for example, someone would land on this page for ",
+   "noteAt": "2026-12-12T04:40:33.369Z",
+   "deepDive": false,
+   "deepDiveAt": "",
+   "t": "Government bid and grant finder alerts",
+   "rank": 3,
+   "tier": "top"
   }
  }
 }

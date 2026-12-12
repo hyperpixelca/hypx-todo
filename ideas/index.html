@@ -71,6 +71,10 @@ h3{font:800 16px/1.2 IT,sans-serif;letter-spacing:-.01em;margin:0;flex:1}
 .idea[data-deep-dive="true"] .dd{background:var(--ink);border-color:var(--ink);color:var(--cream)}
 .intro-tools{margin-top:8px;display:flex;justify-content:flex-end}
 .expall{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:4px 10px;font:700 10.5px SM,monospace;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.newideas{margin:16px 0 8px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--ink);border-radius:8px;padding:11px 10px 12px}
+.newideas h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:0 0 8px;font:700 22px BM,serif;line-height:1.05;color:var(--ink)}
+.newideas h2 em{font:400 12px IT,sans-serif;color:var(--mut);font-style:normal}
+.newideas-in{min-height:92px;margin-top:0}
 .empty{text-align:center;color:var(--mut);padding:20px}
 .foot{padding:12px 12px calc(14px + env(safe-area-inset-bottom));font:400 10px/1.5 SM,monospace;color:var(--mut);border-top:3px solid var(--ink);margin-top:6px}.foot b{color:var(--ink)}
 .idea.hide,.tier.hide{display:none}
@@ -533,6 +537,10 @@ h3{font:800 16px/1.2 IT,sans-serif;letter-spacing:-.01em;margin:0;flex:1}
 </article>
 </div>
 <p class="empty" id="empty" hidden>Nothing in this filter yet.</p>
+<section class="newideas" id="newideas" aria-labelledby="newideas-h">
+<h2 id="newideas-h"><span>Your ideas to research</span><em>Drop new ideas here - auto-saves with your picks</em></h2>
+<textarea class="note newideas-in" id="customIdeas" data-custom-ideas rows="4" placeholder="Type any business idea you and Joe want us to look into..." aria-label="New business ideas to research"></textarea>
+</section>
 </main>
 <footer class="foot"><b>REVIEW (Hyper Pixel)</b> &middot; Business Ideas, Dec 8, 2026 &middot; R&amp;D ranking v3, 44 ideas &middot; NEW = added in tonight's grey-area round</footer>
 <script>
@@ -598,17 +606,22 @@ h3{font:800 16px/1.2 IT,sans-serif;letter-spacing:-.01em;margin:0;flex:1}
     var cb=e.target.closest('[data-deep-dive]');if(!cb)return;
     var c=cb.closest('.idea');paintDD(c,cb.checked);refresh();emit(c);
   });
+  function growCustom(t){t.style.height='auto';t.style.height=Math.max(92,t.scrollHeight+2)+'px'}
   document.addEventListener('input',function(e){
+    var ci=e.target.closest('[data-custom-ideas]');
+    if(ci){growCustom(ci);document.dispatchEvent(new CustomEvent('custom-ideas:change',{detail:{text:ci.value}}));return}
     var t=e.target.closest('[data-note]');if(!t)return;grow(t);emit(t.closest('.idea'));
   });
   window.IdeasUI={
     getState:function(){var o={};cards.forEach(function(c){var s=cardState(c);if(s.rating||s.note||s.deepDive)o[c.getAttribute('data-idea-id')]=s});return o},
     setState:function(o){o=o||{};cards.forEach(function(c){var s=o[c.getAttribute('data-idea-id')]||{};
-      paint(c,s.rating||'');paintDD(c,!!s.deepDive);var t=c.querySelector('[data-note]');t.value=s.note||'';grow(t)});refresh()}
+      paint(c,s.rating||'');paintDD(c,!!s.deepDive);var t=c.querySelector('[data-note]');t.value=s.note||'';grow(t)});refresh()},
+    getCustomIdeas:function(){var ci=document.querySelector('[data-custom-ideas]');return ci?ci.value:''},
+    setCustomIdeas:function(v){var ci=document.querySelector('[data-custom-ideas]');if(!ci)return;ci.value=v||'';growCustom(ci)}
   };
   refresh();
 })();
 
 </script>
-<script src="sync.js?v=3"></script>
+<script src="sync.js?v=4"></script>
 </body></html>

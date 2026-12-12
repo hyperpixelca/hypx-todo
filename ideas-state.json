@@ -406,6 +406,17 @@
    "t": "Expiring domain flips",
    "rank": 37,
    "tier": "low"
+  },
+  "38": {
+   "pick": "bad",
+   "pickAt": "2026-12-12T06:00:10.500Z",
+   "note": "",
+   "noteAt": "",
+   "deepDive": false,
+   "deepDiveAt": "",
+   "t": "Ranking pages on big sites like Medium",
+   "rank": 38,
+   "tier": "low"
   }
  }
 }

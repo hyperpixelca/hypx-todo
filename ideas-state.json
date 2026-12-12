@@ -274,6 +274,17 @@
    "t": "Buying small sites or businesses",
    "rank": 25,
    "tier": "mid"
+  },
+  "26": {
+   "pick": "bad",
+   "pickAt": "2026-12-12T05:28:30.048Z",
+   "note": "",
+   "noteAt": "",
+   "deepDive": false,
+   "deepDiveAt": "",
+   "t": "Newsletter flipping, including reviving dead lists",
+   "rank": 26,
+   "tier": "mid"
   }
  }
 }

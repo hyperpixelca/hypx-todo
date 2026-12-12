@@ -221,8 +221,8 @@
    "tier": "mid"
   },
   "21": {
-   "pick": "",
-   "pickAt": "2026-12-12T05:22:28.635Z",
+   "pick": "bad",
+   "pickAt": "2026-12-12T05:22:29.957Z",
    "note": "",
    "noteAt": "",
    "deepDive": false,

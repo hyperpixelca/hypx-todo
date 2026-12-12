@@ -335,8 +335,8 @@
    "pickAt": "2026-12-12T05:35:23.090Z",
    "note": "if we ever invent a wordpress plugin for one of our clients, that we think could be resold to other wordpress users, then yes, otherwise only if there is a massive gap somwehere in the market thst we can fill. otherwise, too competative.",
    "noteAt": "2026-12-12T05:34:14.357Z",
-   "deepDive": false,
-   "deepDiveAt": "",
+   "deepDive": true,
+   "deepDiveAt": "2026-12-12T06:33:51.695Z",
    "t": "WordPress plugin",
    "rank": 31,
    "tier": "mid"

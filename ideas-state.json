@@ -32,6 +32,17 @@
    "t": "Government bid and grant finder alerts",
    "rank": 3,
    "tier": "top"
+  },
+  "4": {
+   "pick": "bad",
+   "pickAt": "2026-12-12T04:42:52.784Z",
+   "note": "",
+   "noteAt": "",
+   "deepDive": false,
+   "deepDiveAt": "",
+   "t": "Unclaimed money finder",
+   "rank": 4,
+   "tier": "top"
   }
  }
 }

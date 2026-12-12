@@ -296,6 +296,17 @@
    "t": "Government surplus flips",
    "rank": 27,
    "tier": "mid"
+  },
+  "28": {
+   "pick": "bad",
+   "pickAt": "2026-12-12T05:29:27.526Z",
+   "note": "",
+   "noteAt": "",
+   "deepDive": false,
+   "deepDiveAt": "",
+   "t": "Mistake-fare and price-glitch alerts",
+   "rank": 28,
+   "tier": "mid"
   }
  }
 }

@@ -395,6 +395,17 @@
    "t": "AI companion app and AI model fan pages",
    "rank": 36,
    "tier": "low"
+  },
+  "37": {
+   "pick": "bad",
+   "pickAt": "2026-12-12T05:59:42.494Z",
+   "note": "",
+   "noteAt": "",
+   "deepDive": false,
+   "deepDiveAt": "",
+   "t": "Expiring domain flips",
+   "rank": 37,
+   "tier": "low"
   }
  }
 }

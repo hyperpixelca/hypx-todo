@@ -10,6 +10,17 @@
    "t": "Self-serve AI visibility report",
    "rank": 1,
    "tier": "top"
+  },
+  "2": {
+   "pick": "bad",
+   "pickAt": "2026-12-12T04:38:18.823Z",
+   "note": "",
+   "noteAt": "",
+   "deepDive": false,
+   "deepDiveAt": "",
+   "t": "Pay-per-call and rank-and-rent lead sites",
+   "rank": 2,
+   "tier": "top"
   }
  }
 }

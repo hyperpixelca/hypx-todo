@@ -65,6 +65,17 @@
    "t": "New business filing leads",
    "rank": 6,
    "tier": "top"
+  },
+  "7": {
+   "pick": "bad",
+   "pickAt": "2026-12-12T04:56:14.980Z",
+   "note": "",
+   "noteAt": "",
+   "deepDive": false,
+   "deepDiveAt": "",
+   "t": "Local \"best of\" directories",
+   "rank": 7,
+   "tier": "top"
   }
  }
 }

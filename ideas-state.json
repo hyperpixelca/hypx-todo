@@ -428,6 +428,17 @@
    "t": "Link rentals from expired domains",
    "rank": 39,
    "tier": "low"
+  },
+  "40": {
+   "pick": "bad",
+   "pickAt": "2026-12-12T06:14:27.299Z",
+   "note": "",
+   "noteAt": "",
+   "deepDive": false,
+   "deepDiveAt": "",
+   "t": "\"Quiet luxury\" lookalike designs",
+   "rank": 40,
+   "tier": "low"
   }
  }
 }

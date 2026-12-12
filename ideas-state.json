@@ -450,6 +450,17 @@
    "t": "Copycat apps",
    "rank": 41,
    "tier": "low"
+  },
+  "42": {
+   "pick": "bad",
+   "pickAt": "2026-12-12T06:15:55.036Z",
+   "note": "",
+   "noteAt": "",
+   "deepDive": false,
+   "deepDiveAt": "",
+   "t": "Brandable names",
+   "rank": 42,
+   "tier": "low"
   }
  }
 }

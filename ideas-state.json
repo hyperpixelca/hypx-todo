@@ -164,6 +164,17 @@
    "t": "ADA website scanner",
    "rank": 15,
    "tier": "mid"
+  },
+  "16": {
+   "pick": "bad",
+   "pickAt": "2026-12-12T05:14:23.337Z",
+   "note": "",
+   "noteAt": "",
+   "deepDive": false,
+   "deepDiveAt": "",
+   "t": "Class action settlement alerts",
+   "rank": 16,
+   "tier": "mid"
   }
  }
 }

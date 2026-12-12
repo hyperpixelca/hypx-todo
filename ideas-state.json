@@ -175,6 +175,17 @@
    "t": "Class action settlement alerts",
    "rank": 16,
    "tier": "mid"
+  },
+  "17": {
+   "pick": "bad",
+   "pickAt": "2026-12-12T05:15:14.749Z",
+   "note": "",
+   "noteAt": "",
+   "deepDive": false,
+   "deepDiveAt": "",
+   "t": "\"Is it legit?\" and \"how to cancel\" pages",
+   "rank": 17,
+   "tier": "mid"
   }
  }
 }

@@ -318,6 +318,17 @@
    "t": "Odds digest and line-movement SMS alerts",
    "rank": 29,
    "tier": "mid"
+  },
+  "30": {
+   "pick": "good",
+   "pickAt": "2026-12-12T05:30:26.595Z",
+   "note": "",
+   "noteAt": "",
+   "deepDive": false,
+   "deepDiveAt": "",
+   "t": "House-portrait poster prints",
+   "rank": 30,
+   "tier": "mid"
   }
  }
 }

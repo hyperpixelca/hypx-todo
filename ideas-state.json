@@ -148,8 +148,8 @@
    "pickAt": "2026-12-12T05:10:23.737Z",
    "note": "",
    "noteAt": "",
-   "deepDive": false,
-   "deepDiveAt": "",
+   "deepDive": true,
+   "deepDiveAt": "2026-12-12T05:10:24.494Z",
    "t": "Kalshi weather and paper-trade stock bot",
    "rank": 14,
    "tier": "mid"

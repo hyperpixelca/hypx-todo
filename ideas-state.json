@@ -324,8 +324,8 @@
    "pickAt": "2026-12-12T05:30:26.595Z",
    "note": "this is great",
    "noteAt": "2026-12-12T05:30:31.390Z",
-   "deepDive": true,
-   "deepDiveAt": "2026-12-12T05:30:28.492Z",
+   "deepDive": false,
+   "deepDiveAt": "2026-12-12T05:30:33.102Z",
    "t": "House-portrait poster prints",
    "rank": 30,
    "tier": "mid"

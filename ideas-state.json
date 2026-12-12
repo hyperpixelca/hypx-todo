@@ -197,6 +197,17 @@
    "t": "Virtual restaurant brands",
    "rank": 18,
    "tier": "mid"
+  },
+  "19": {
+   "pick": "bad",
+   "pickAt": "2026-12-12T05:17:12.965Z",
+   "note": "",
+   "noteAt": "",
+   "deepDive": false,
+   "deepDiveAt": "",
+   "t": "Reputation cleanup service",
+   "rank": 19,
+   "tier": "mid"
   }
  }
 }

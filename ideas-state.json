@@ -208,6 +208,17 @@
    "t": "Reputation cleanup service",
    "rank": 19,
    "tier": "mid"
+  },
+  "20": {
+   "pick": "",
+   "pickAt": "",
+   "note": "ok alternate idea - ",
+   "noteAt": "2026-12-12T05:19:22.193Z",
+   "deepDive": false,
+   "deepDiveAt": "",
+   "t": "Reviving abandoned brands",
+   "rank": 20,
+   "tier": "mid"
   }
  }
 }

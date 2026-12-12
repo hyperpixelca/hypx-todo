@@ -120,6 +120,17 @@
    "t": "Clearance and price-gap reselling",
    "rank": 11,
    "tier": "mid"
+  },
+  "12": {
+   "pick": "bad",
+   "pickAt": "2026-12-12T05:09:19.574Z",
+   "note": "",
+   "noteAt": "",
+   "deepDive": false,
+   "deepDiveAt": "",
+   "t": "Mass tort and injury lead gen",
+   "rank": 12,
+   "tier": "mid"
   }
  }
 }

@@ -27,8 +27,8 @@
    "pickAt": "2026-12-12T04:42:46.207Z",
    "note": "this would be a free service that we use as an ad for hyper pixel. for example, there would always be a section in the email something like \"brought to you by hyper pixel, etc....\" - if, after establishing a reputation, we could offer a paid tier, then we would launch that in phase two",
    "noteAt": "2026-12-12T04:42:14.055Z",
-   "deepDive": false,
-   "deepDiveAt": "",
+   "deepDive": true,
+   "deepDiveAt": "2026-12-12T06:29:55.951Z",
    "t": "Government bid and grant finder alerts",
    "rank": 3,
    "tier": "top"

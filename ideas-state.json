@@ -232,8 +232,8 @@
    "tier": "mid"
   },
   "22": {
-   "pick": "",
-   "pickAt": "",
+   "pick": "neutral",
+   "pickAt": "2026-12-12T05:23:48.819Z",
    "note": "\"if we get no sales, we did no work\" so would have to be super light lift",
    "noteAt": "2026-12-12T05:23:26.840Z",
    "deepDive": false,

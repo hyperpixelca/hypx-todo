@@ -54,6 +54,17 @@
    "t": "Probate leads",
    "rank": 5,
    "tier": "top"
+  },
+  "6": {
+   "pick": "",
+   "pickAt": "",
+   "note": "no subscription, but same as the other one it could be an ad",
+   "noteAt": "2026-12-12T04:54:20.372Z",
+   "deepDive": false,
+   "deepDiveAt": "",
+   "t": "New business filing leads",
+   "rank": 6,
+   "tier": "top"
   }
  }
 }

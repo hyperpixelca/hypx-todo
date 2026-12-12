@@ -23,20 +23,21 @@ function clone(o){return JSON.parse(JSON.stringify(o))}
 var PICKS={good:1,neutral:1,bad:1};
 function norm(o){var s={ideas:{}};o=o&&typeof o==="object"?o:{};var src=o.ideas||{};
  Object.keys(src).forEach(function(id){var v=src[id]||{};
-  s.ideas[id]={pick:PICKS[v.pick]?v.pick:"",pickAt:v.pickAt||"",note:String(v.note||""),noteAt:v.noteAt||"",t:String(v.t||""),rank:v.rank||0,tier:String(v.tier||"")}});
+  s.ideas[id]={pick:PICKS[v.pick]?v.pick:"",pickAt:v.pickAt||"",note:String(v.note||""),noteAt:v.noteAt||"",deepDive:!!v.deepDive,deepDiveAt:v.deepDiveAt||"",t:String(v.t||""),rank:v.rank||0,tier:String(v.tier||"")}});
  return s}
 var S=norm(lsGet(K,null)),P=lsGet(PK,[]);if(!Array.isArray(P))P=[];
 var remote=null,sha=null,busy=false,timer=null,lastSync=null;
 function token(){return localStorage.getItem(TK)||""}
-function ent(s,id){return s.ideas[id]||(s.ideas[id]={pick:"",pickAt:"",note:"",noteAt:"",t:"",rank:0,tier:""})}
+function ent(s,id){return s.ideas[id]||(s.ideas[id]={pick:"",pickAt:"",note:"",noteAt:"",deepDive:false,deepDiveAt:"",t:"",rank:0,tier:""})}
 function apply(s,o){var e=ent(s,o.id),at=ts(o.at);
  if(o.meta){if(o.meta.t)e.t=o.meta.t;if(o.meta.rank)e.rank=o.meta.rank;if(o.meta.tier)e.tier=o.meta.tier}
  if(o.op==="pick"){if(ts(e.pickAt)<=at){e.pick=PICKS[o.v]?o.v:"";e.pickAt=o.at}}
  else if(o.op==="note"){if(ts(e.noteAt)<=at){e.note=String(o.v||"");e.noteAt=o.at}}
+ else if(o.op==="deepDive"){if(ts(e.deepDiveAt)<=at){e.deepDive=!!o.v;e.deepDiveAt=o.at}}
  return s}
 function cache(){lsSet(K,JSON.stringify(S));lsSet(PK,JSON.stringify(P))}
 function rebuild(){S=P.reduce(apply,norm(clone(remote||S)));cache()}
-function ui(){var o={};Object.keys(S.ideas).forEach(function(id){var e=S.ideas[id];if(e.pick||e.note)o[id]={rating:e.pick,note:e.note}});return o}
+function ui(){var o={};Object.keys(S.ideas).forEach(function(id){var e=S.ideas[id];if(e.pick||e.note||e.deepDive)o[id]={rating:e.pick,note:e.note,deepDive:!!e.deepDive}});return o}
 function render(){if(!window.IdeasUI)return;var a=document.activeElement,ta=a&&a.matches&&a.matches("[data-note]")?a:null,s=ta?ta.selectionStart:0,e=ta?ta.selectionEnd:0;
  window.IdeasUI.setState(ui());if(ta){ta.focus();try{ta.setSelectionRange(s,e)}catch(x){}}}
 /* ---- sync indicator + token panel (injected) ---- */
@@ -84,9 +85,10 @@ function meta(id){var c=document.querySelector('[data-idea-id="'+id+'"]'),m={ran
 function push(o){o.at=now();o.meta=meta(o.id);
  if(!busy)P=P.filter(function(x){return !(x.op===o.op&&x.id===o.id)});  /* compact superseded pending edits (not mid-save) */
  P.push(o);apply(S,o)}
-document.addEventListener("idea:change",function(ev){var d=ev.detail||{},id=String(d.id),e=S.ideas[id]||{pick:"",note:""},ch=false;
+document.addEventListener("idea:change",function(ev){var d=ev.detail||{},id=String(d.id),e=S.ideas[id]||{pick:"",note:"",deepDive:false},ch=false;
  if((d.rating||"")!==(e.pick||"")){push({op:"pick",id:id,v:d.rating||""});ch=true}
  if((d.note||"")!==(e.note||"")){push({op:"note",id:id,v:d.note||""});ch=true}
+ if(Boolean(d.deepDive)!==Boolean(e.deepDive)){push({op:"deepDive",id:id,v:Boolean(d.deepDive)});ch=true}
  if(!ch)return;cache();
  if(token()){status("Saving...");clearTimeout(timer);timer=setTimeout(flush,700)}else idle()});
 function load(){status(token()?"Loading...":"Not synced (saving on this phone only)",!token());

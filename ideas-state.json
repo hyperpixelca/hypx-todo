@@ -109,6 +109,17 @@
    "t": "Monday Marketing Report",
    "rank": 10,
    "tier": "mid"
+  },
+  "11": {
+   "pick": "bad",
+   "pickAt": "2026-12-12T05:08:39.344Z",
+   "note": "",
+   "noteAt": "",
+   "deepDive": false,
+   "deepDiveAt": "",
+   "t": "Clearance and price-gap reselling",
+   "rank": 11,
+   "tier": "mid"
   }
  }
 }

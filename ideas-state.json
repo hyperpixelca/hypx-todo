@@ -307,6 +307,17 @@
    "t": "Mistake-fare and price-glitch alerts",
    "rank": 28,
    "tier": "mid"
+  },
+  "29": {
+   "pick": "bad",
+   "pickAt": "2026-12-12T05:29:39.250Z",
+   "note": "",
+   "noteAt": "",
+   "deepDive": false,
+   "deepDiveAt": "",
+   "t": "Odds digest and line-movement SMS alerts",
+   "rank": 29,
+   "tier": "mid"
   }
  }
 }

@@ -472,6 +472,17 @@
    "t": "Kids' bedtime story podcast",
    "rank": 43,
    "tier": "low"
+  },
+  "44": {
+   "pick": "bad",
+   "pickAt": "2026-12-12T06:19:20.918Z",
+   "note": "",
+   "noteAt": "",
+   "deepDive": false,
+   "deepDiveAt": "",
+   "t": "Ghostwritten creator newsletters",
+   "rank": 44,
+   "tier": "low"
   }
  }
 }

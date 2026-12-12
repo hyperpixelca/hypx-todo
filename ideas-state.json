@@ -417,6 +417,17 @@
    "t": "Ranking pages on big sites like Medium",
    "rank": 38,
    "tier": "low"
+  },
+  "39": {
+   "pick": "bad",
+   "pickAt": "2026-12-12T06:01:36.648Z",
+   "note": "",
+   "noteAt": "",
+   "deepDive": false,
+   "deepDiveAt": "",
+   "t": "Link rentals from expired domains",
+   "rank": 39,
+   "tier": "low"
   }
  }
 }

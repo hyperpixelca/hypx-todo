@@ -285,6 +285,17 @@
    "t": "Newsletter flipping, including reviving dead lists",
    "rank": 26,
    "tier": "mid"
+  },
+  "27": {
+   "pick": "bad",
+   "pickAt": "2026-12-12T05:28:59.648Z",
+   "note": "",
+   "noteAt": "",
+   "deepDive": false,
+   "deepDiveAt": "",
+   "t": "Government surplus flips",
+   "rank": 27,
+   "tier": "mid"
   }
  }
 }

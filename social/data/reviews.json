@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "updated_by": "Reviews Bot",
-  "updated_at": "2026-12-14T09:30:00-08:00",
+  "updated_at": "2026-12-15T08:50:00-08:00",
   "items": [
     {
       "id": "rev-google-bella_natomas-brian-hopper-2026-12-08",
@@ -16,7 +16,7 @@
       "review_text": "Ratings only (Food 5, Service 5).",
       "draft_response": "Thank you, Brian! We're glad you enjoyed the food and the service. We hope to see you again soon!",
       "escalated": false,
-      "notes": "Reply approved Dec 10 but not visible on Google as of Dec 14."
+      "notes": "Reply approved Dec 10 but still not visible on Google as of Dec 15."
     },
     {
       "id": "rev-google-bella_natomas-maye-bain-2026-12-07",
@@ -43,7 +43,7 @@
       "review_text": "Edited review (mentions black plastic lids). Our reply was written before the edit.",
       "draft_response": "Thank you, Jesse! We're so glad you love our waitstaff. Thanks for the feedback on the lids too, we'll pass it along to the team.",
       "escalated": false,
-      "notes": "Dec 14: no owner reply visible at all now (the earlier pre-edit reply no longer shows). Suggested draft added; mark Skip if not wanted.",
+      "notes": "Dec 15: the pre-edit owner reply (4 months ago) is visible again; it predates the edit. Suggested fresh draft below; mark Skip if not wanted.",
       "edited": true
     },
     {
@@ -58,7 +58,7 @@
       "review_text": "Edited review (regular for years). Our reply was written before the edit. Edit date is approximate.",
       "draft_response": "",
       "escalated": false,
-      "notes": "Joe or Jack: want a fresh reply to the edited text? Mark Skip if not. Dec 14: no owner reply visible now.",
+      "notes": "Dec 15: the pre-edit owner reply (6 months ago) is visible again; it predates the edit (about 4 weeks ago). Joe or Jack: want a fresh reply? Mark Skip if not.",
       "edited": true
     },
     {
@@ -139,34 +139,6 @@
       "review_text": "Rating only (lunch).",
       "draft_response": "Thanks, Brian! We're glad you joined us for lunch. Hope to see you again soon!",
       "escalated": false
-    },
-    {
-      "id": "rev-google-eastlawn_elk-wendell-hu-2026-12-07",
-      "client": "east_lawn",
-      "location": "Elk Grove",
-      "platform": "Google",
-      "stars": 5,
-      "reviewer": "Wendell Hu",
-      "date": "2026-12-07",
-      "link": "https://maps.app.goo.gl/ZqevUGvQ88ydt8Mw5",
-      "review_text": "Grateful to Michael Wong for his care and support.",
-      "draft_response": "Thank you for these kind words. We'll make sure Michael sees them. It was an honor to care for your family, and we're here whenever you need us.",
-      "escalated": false,
-      "notes": "An owner reply was seen Dec 8 but is not visible Dec 14. Check GBP before replying again."
-    },
-    {
-      "id": "rev-google-bella_carmichael-linda-curtis-2026-12-07",
-      "client": "bella_bru",
-      "location": "Carmichael",
-      "platform": "Google",
-      "stars": 4,
-      "reviewer": "Linda Curtis",
-      "date": "2026-12-07",
-      "link": "https://maps.app.goo.gl/DAEpEouNWiJjVRQA9",
-      "review_text": "Nice, busy restaurant with a decent menu; order at the counter.",
-      "draft_response": "Thank you, Linda! We're glad you enjoyed the menu and the lively vibe. Thanks for stopping in, and we hope to see you again soon!",
-      "escalated": false,
-      "notes": "An owner reply was seen Dec 8 but is not visible Dec 14. Check GBP before replying again."
     }
   ]
 }

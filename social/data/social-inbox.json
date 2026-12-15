@@ -2,7 +2,7 @@
   "schema_version": 1,
   "date": "2026-12-15",
   "updated_by": "Social Publisher",
-  "updated_at": "2026-12-15T08:59:41-08:00",
+  "updated_at": "2026-12-15T09:01:07-08:00",
   "items": [
     {
       "id": "sp-el-fbcom-guy-stork-20261208",
@@ -93,19 +93,6 @@
       "priority": "low_value",
       "suggested_reply": "",
       "type": "dm"
-    },
-    {
-      "id": "sp-rhr-chamber-edh-welcome",
-      "client": "rhr",
-      "platform": "Chamber watch",
-      "from": "El Dorado Hills Chamber",
-      "summary": "CHAMBER POST FOUND. Facebook: Fri Dec 11, 4:00 PM. Instagram collab post by @edhchamber and @remarkablehomeremodeling also up Dec 11 (needs accept of the collab invite). A SocialPilot draft of the RHR Facebook share is saved for approval (not scheduled). An Instagram reshare would be a manual Story share. IG: https://www.instagram.com/edhchamber/p/Dg091QyBhJB/",
-      "received_at": "2026-12-11T16:00:00-08:00",
-      "post": "",
-      "link": "https://www.facebook.com/eldoradohillschamber/posts/pfbid02XEP8RAMdsiSiPKYKYmjzgoxtYw1JRoNcmgSqyT7mwq6g1fTtSBiCwLHPvDHkX8wfl",
-      "priority": "needs_reply",
-      "suggested_reply": "Thank you, El Dorado Hills Chamber of Commerce, for the warm welcome! We're proud to join the Chamber family and excited to keep building beautiful, lasting remodels for our neighbors in El Dorado Hills and beyond.\n\nCheck out the Chamber's post here and say hello to the community with us.",
-      "type": "shared_post"
     },
     {
       "id": "sp-el-fbcom-guy-stork-20261214",

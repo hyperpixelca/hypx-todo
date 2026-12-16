@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "updated_by": "Social Publisher",
-  "updated_at": "2026-12-15T09:01:07-08:00",
+  "updated_at": "2026-12-16T08:55:00-08:00",
   "items": [
     {
       "id": "sp-el-fbcom-guy-stork-20261208",
@@ -181,6 +181,58 @@
       "received_at": "2026-12-14T19:50:00-08:00",
       "post": "From sunny park gatherings",
       "link": "https://business.facebook.com/latest/inbox/instagram?asset_id=182329851801785&mailbox_id=182329851801785&selected_item_id=30044679245140118&thread_type=INSTAGRAM_POST",
+      "type": "comment",
+      "priority": "low_value",
+      "suggested_reply": ""
+    },
+    {
+      "id": "sp-bb-igdm-meredith-santos-20261215",
+      "client": "bella_bru",
+      "platform": "IG DM",
+      "from": "Meredith S.",
+      "summary": "Story mention: Meredith S. mentioned Bella Bru in their Instagram story on Tue Dec 15, 4:31 PM. No text in the thread, and the story preview did not load. Bold and unread. No page reply.",
+      "received_at": "2026-12-15T16:31:00-08:00",
+      "post": "",
+      "link": "https://business.facebook.com/latest/inbox/all/?asset_id=184807715199&business_id=1721229857944824&mailbox_id=184807715199&selected_item_id=340282366841710301244259960134466308166&thread_type=IG_MESSAGE",
+      "type": "story_mention",
+      "priority": "fyi",
+      "suggested_reply": "Thank you for the shoutout, Meredith! We love seeing you at Bella Bru. See you soon!"
+    },
+    {
+      "id": "sp-el-fbmsg-sarah-ballou-20261215",
+      "client": "east_lawn",
+      "platform": "FB message",
+      "from": "Sarah B.",
+      "summary": "New Messenger reply from Sarah B. in the chat about the overgrown back corner at the Folsom Blvd location. The page replied Tue Dec 15, 1:11 PM asking for a good number to follow up directly, and she answered afterward with two phone numbers (hers and her dad's). Tue Dec 15, afternoon. Showed as unread. No page reply to her numbers yet.",
+      "received_at": "2026-12-15T13:30:00-08:00",
+      "post": "",
+      "link": "https://business.facebook.com/latest/inbox/all/?asset_id=107192355997322&mailbox_id=107192355997322&selected_item_id=675883361&thread_type=FB_MESSAGE",
+      "type": "dm",
+      "priority": "needs_reply",
+      "suggested_reply": "Thank you, Sarah, for sending your contact numbers. We have passed them to our team so someone can follow up with you directly about the back corner at our Folsom Blvd location."
+    },
+    {
+      "id": "sp-sm-igcom-anchorforge-20261215",
+      "client": "sactomofo",
+      "platform": "IG comment",
+      "from": "anchorforge.ai",
+      "summary": "Comment on the \"Great events start with great food\" post: \"The char on that skewer says it all. Good food is what people remember from an event.\" Tue Dec 15, about 5:50 PM. Positive, no question. No page reply.",
+      "received_at": "2026-12-15T17:50:00-08:00",
+      "post": "Great events start with great food",
+      "link": "https://business.facebook.com/latest/inbox/instagram?asset_id=182329851801785&mailbox_id=182329851801785&selected_item_id=30056544943953548&thread_type=INSTAGRAM_POST",
+      "type": "comment",
+      "priority": "fyi",
+      "suggested_reply": ""
+    },
+    {
+      "id": "sp-rhr-fbcom-nudge-estimate-20261215",
+      "client": "rhr",
+      "platform": "FB comment",
+      "from": "Nudge: Estimate & Invoice",
+      "summary": "Comment on the El Dorado Hills bathroom walkthrough post: \"Hardest part of this bathroom?\" with a raised-hands emoji. Tue Dec 15, 1:40 PM. The name looks like a business page, so it may be engagement bait. No page reply.",
+      "received_at": "2026-12-15T13:40:00-08:00",
+      "post": "Feelin' good about this one. Here's a walk through the El Dorado Hills bathroom",
+      "link": "https://business.facebook.com/latest/inbox/facebook?asset_id=186116025108545&business_id=2196355177116373&mailbox_id=186116025108545&selected_item_id=2967573413629445&thread_type=FB_PAGE_POST",
       "type": "comment",
       "priority": "low_value",
       "suggested_reply": ""

@@ -1,9 +1,37 @@
 {
   "schema_version": 1,
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "updated_by": "Reviews Bot",
-  "updated_at": "2026-12-16T08:45:00-08:00",
+  "updated_at": "2026-12-17T08:50:00-08:00",
   "items": [
+    {
+      "id": "rev-google-bella_carmichael-kotoko-stik-2026-12-16",
+      "client": "bella_bru",
+      "location": "Carmichael",
+      "platform": "Google",
+      "stars": 5,
+      "reviewer": "Kotoko Stik",
+      "date": "2026-12-16",
+      "link": "https://maps.app.goo.gl/H3LqMiZp2oXUCt8u9",
+      "review_text": "5 stars, no text (Food, Service, Atmosphere all 5).",
+      "draft_response": "Thank you for the 5 stars, Kotoko! We're so glad you enjoyed your visit. See you again soon!",
+      "escalated": false,
+      "notes": "Dec 17: new, unreplied."
+    },
+    {
+      "id": "rev-google-bella_carmichael-angela-mueller-2026-12-16",
+      "client": "bella_bru",
+      "location": "Carmichael",
+      "platform": "Google",
+      "stars": 5,
+      "reviewer": "Angela Mueller",
+      "date": "2026-12-16",
+      "link": "https://maps.app.goo.gl/SYSoHHLUswSXXhDE6",
+      "review_text": "5 stars, no text (Food, Service, Atmosphere all 5).",
+      "draft_response": "Thank you, Angela! We're thrilled you loved the food, service and atmosphere. We can't wait to see you again soon!",
+      "escalated": false,
+      "notes": "Dec 17: new, unreplied."
+    },
     {
       "id": "rev-google-bella_carmichael-jesse-charlton-edited-2026-12-01",
       "client": "bella_bru",
@@ -16,7 +44,7 @@
       "review_text": "Edited review (mentions black plastic lids). Our reply was written before the edit.",
       "draft_response": "Thank you, Jesse! We're so glad you love our waitstaff. Thanks for the feedback on the lids too, we'll pass it along to the team.",
       "escalated": false,
-      "notes": "Dec 16: still edited (2 weeks ago) with only the 4-month-old pre-edit owner reply. Suggested fresh draft below; mark Skip if not wanted.",
+      "notes": "Dec 17: still edited (2 weeks ago) with only the 4-month-old pre-edit owner reply. Suggested fresh draft below; mark Skip if not wanted.",
       "edited": true
     },
     {
@@ -31,7 +59,7 @@
       "review_text": "Edited review (regular for years). Our reply was written before the edit. Edit date is approximate.",
       "draft_response": "",
       "escalated": false,
-      "notes": "Dec 16: still edited (about 4 weeks ago) with only the 6-month-old pre-edit owner reply. Joe or Jack: want a fresh reply? Mark Skip if not.",
+      "notes": "Dec 17: still edited (about a month ago) with only the 6-month-old pre-edit owner reply. Joe or Jack: want a fresh reply? Mark Skip if not.",
       "edited": true
     }
   ]

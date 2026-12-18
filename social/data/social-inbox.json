@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "updated_by": "Social Publisher",
-  "updated_at": "2026-12-17T08:53:39-08:00",
+  "updated_at": "2026-12-18T08:55:38-08:00",
   "items": [
     {
       "id": "sp-el-fbcom-guy-stork-20261208",
@@ -379,6 +379,32 @@
       "type": "comment",
       "priority": "fyi",
       "suggested_reply": "Thank you, Janna, for the thoughtful words! We are glad this message is helping start the conversation."
+    },
+    {
+      "id": "sp-el-igcom-jennifer-barry22-20261217",
+      "client": "east_lawn",
+      "platform": "IG comment",
+      "from": "jennifer_barry22",
+      "summary": "Positive comment on the Jessica Harston LDS lecture reel (posted Wed Dec 16, 5:30 PM): \"@jess_red_mom is an amazing funeral director! She truly makes the family feel at ease and finds the perfect ways to incorporate what's important and makes the attendees feel so loved.\" About 15h before the Fri Dec 18 morning check (roughly Thu Dec 17, 5:50 PM). It was the unread item behind the Instagram comments \"1 new\" badge. No page reply.",
+      "received_at": "2026-12-17T17:50:00-08:00",
+      "post": "Jessica Harston LDS lecture reel (Dec 16)",
+      "link": "https://business.facebook.com/latest/inbox/instagram?asset_id=107192355997322&mailbox_id=107192355997322&selected_item_id=29497697793186722&thread_type=INSTAGRAM_POST",
+      "type": "comment",
+      "priority": "fyi",
+      "suggested_reply": "Thank you for the kind words about Jessica! We are so glad she could help the family feel at ease."
+    },
+    {
+      "id": "sp-el-fbcom-michele-adams-20261217",
+      "client": "east_lawn",
+      "platform": "FB comment",
+      "from": "Michele A.",
+      "summary": "Positive comment on the Facebook version of the Jessica Harston LDS lecture reel (posted Wed Dec 16, 5:30 PM): \"Jessica is amazing 🥰\". Thu Dec 17, 5:05 PM. Unread status unconfirmed (it was the thread the Facebook comments tab opened by default). No page reply.",
+      "received_at": "2026-12-17T17:05:00-08:00",
+      "post": "Jessica Harston LDS lecture reel (Dec 16)",
+      "link": "https://business.facebook.com/latest/inbox/facebook?asset_id=107192355997322&mailbox_id=107192355997322&selected_item_id=29510119168611251&thread_type=FB_PAGE_POST",
+      "type": "comment",
+      "priority": "fyi",
+      "suggested_reply": "Thank you, Michele! We will be sure to pass your kind words along to Jessica."
     }
   ]
 }

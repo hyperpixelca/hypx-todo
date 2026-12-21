@@ -1,22 +1,15 @@
 {
- "done": {
-  "el-juliana-name": "2026-12-14T17:21:04.652Z",
-  "el-mc-conflicts": "2026-12-14T17:21:13.160Z",
-  "rhr-mixer-tags": "2026-12-16T17:13:36.289Z",
-  "rhr-list-reply": "2026-12-16T17:13:37.149Z",
-  "hp-luke-notes": "2026-12-16T17:13:53.984Z",
-  "hp-billing-cards": "2026-12-16T17:14:08.359Z"
- },
- "skipped": {
-  "hp-onehere-reply": {
-   "reason": "",
-   "at": "2026-12-08T22:06:37.859Z"
+  "done": {},
+  "skipped": {
+    "hp-onehere-reply": {
+      "reason": "",
+      "at": "2026-12-08T22:06:37.859Z"
+    },
+    "hp-host-brand-go": {
+      "reason": "",
+      "at": "2026-12-16T17:14:01.872Z"
+    }
   },
-  "hp-host-brand-go": {
-   "reason": "",
-   "at": "2026-12-16T17:14:01.872Z"
-  }
- },
- "mine": [],
- "hide": true
+  "mine": [],
+  "hide": true
 }

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "date": "2026-12-18",
+  "date": "2026-12-21",
   "updated_by": "Social Publisher",
-  "updated_at": "2026-12-18T08:55:38-08:00",
+  "updated_at": "2026-12-21T08:58:09-08:00",
   "items": [
     {
       "id": "sp-el-fbcom-guy-stork-20261208",
@@ -405,6 +405,60 @@
       "type": "comment",
       "priority": "fyi",
       "suggested_reply": "Thank you, Michele! We will be sure to pass your kind words along to Jessica."
+    },
+    {
+      "id": "sp-bb-fbmsg-charles-oriel-20261218",
+      "client": "bella_bru",
+      "platform": "FB message",
+      "from": "Charles O.",
+      "summary": "Charles O. messaged Bella Bru on Messenger Fri Dec 18 asking to book his husband-and-wife acoustic blues duo, Chicken & Dumpling (1920s-60s blues plus pop, jazz and folk standards), to perform at the cafe. He shared their website, chickenanddumpling.net. He also wrote in 2014 and 2021.",
+      "received_at": "2026-12-18T11:39:00-08:00",
+      "post": "",
+      "link": "https://business.facebook.com/latest/inbox/all/?asset_id=184807715199&business_id=1721229857944824&mailbox_id=184807715199&selected_item_id=1128757333&thread_type=FB_MESSAGE",
+      "type": "dm",
+      "priority": "needs_reply",
+      "suggested_reply": "Hi Charles,\n\nThank you for thinking of Bella Bru and for sharing your duo. We appreciate you reaching out.\n\nWe will take a look at your music and let you know if live music is something we can add. Thanks again for the note!"
+    },
+    {
+      "id": "sp-bb-fbcom-nanci-obrien-20261220",
+      "client": "bella_bru",
+      "platform": "FB comment",
+      "from": "Nanci O.",
+      "summary": "Nanci O. (Top fan) commented Sun Dec 20: \"And blueberry scones. 😋 You never mention the scone. 😉\"",
+      "received_at": "2026-12-20T13:04:00-08:00",
+      "post": "Bakery post: Flaky croissants, chocolate chip cookies...",
+      "link": "https://business.facebook.com/latest/inbox/facebook?asset_id=184807715199&business_id=1721229857944824&mailbox_id=184807715199&selected_item_id=10168504721125200&thread_type=FB_PAGE_POST",
+      "type": "comment",
+      "priority": "fyi",
+      "suggested_reply": "Ha, you caught us! Scones deserve a shoutout too. Thanks for being such a fan, Nanci!"
+    },
+    {
+      "id": "sp-el-igcom-juelz209-20261218",
+      "client": "east_lawn",
+      "platform": "IG comment",
+      "from": "juelz_209 (Julie C.)",
+      "summary": "Commented \"Beautiful\" on the Dec 18 post \"However you hold your loved ones close this holiday season...\" (Fri Dec 18, exact time not shown).",
+      "received_at": "2026-12-18T12:00:00-08:00",
+      "post": "However you hold your loved ones close this holiday season... (Dec 18)",
+      "link": "https://business.facebook.com/latest/inbox/instagram?asset_id=107192355997322&mailbox_id=107192355997322&selected_item_id=29521038677519300&thread_type=INSTAGRAM_POST",
+      "type": "comment",
+      "priority": "low_value",
+      "suggested_reply": "",
+      "notes": "Meta showed only '2d' ago, so time is approximate."
+    },
+    {
+      "id": "sp-smf-igcom-qquicknews-20261220",
+      "client": "sactomofo",
+      "platform": "IG comment",
+      "from": "q_quicknews (QuickNews.Fusion)",
+      "summary": "Commented Sun Dec 20: \"60+ Sacramento food trucks means every guest truly gets a favorite - and those cilantro-and-onion tacos look like a perfect place to start!\" Reads like a promotional account.",
+      "received_at": "2026-12-20T18:00:00-08:00",
+      "post": "Dec 17 post: Cater your event with SactoMoFo...",
+      "link": "https://business.facebook.com/latest/inbox/instagram?asset_id=182329851801785&mailbox_id=182329851801785&selected_item_id=30117255331215842&thread_type=INSTAGRAM_POST",
+      "type": "comment",
+      "priority": "low_value",
+      "suggested_reply": "",
+      "notes": "Meta showed '14h' ago, so time is approximate."
     }
   ]
 }

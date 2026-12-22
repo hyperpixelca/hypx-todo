@@ -363,6 +363,10 @@
    }
   },
   "sp-rhr-fbcom-nudge-estimate-20261221": {
+   "done": {
+    "v": true,
+    "at": "2026-12-22T23:29:48.746Z"
+   },
    "status": {
     "v": "approved_to_post",
     "at": "2026-12-22T23:22:07.700Z"
@@ -374,10 +378,6 @@
    "approved_at": {
     "v": "2026-12-22T23:22:07.700Z",
     "at": "2026-12-22T23:22:07.700Z"
-   },
-   "done": {
-    "v": true,
-    "at": "2026-12-22T23:29:48.746Z"
    }
   },
   "sp-el-igdm-jessica-harston-20261221": {

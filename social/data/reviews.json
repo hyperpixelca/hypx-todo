@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "date": "2026-12-21",
+  "date": "2026-12-23",
   "updated_by": "Reviews Bot",
-  "updated_at": "2026-12-21T11:40:00-08:00",
-  "items": []
+  "updated_at": "2026-12-23T08:53:00-08:00",
+  "items": [
+    {
+      "id": "rev-yelp-bella_natomas-pinky-n-2026-12-21",
+      "client": "bella_bru",
+      "location": "Natomas",
+      "platform": "Yelp",
+      "stars": 5,
+      "reviewer": "Pinky N.",
+      "date": "2026-12-21",
+      "link": "https://www.yelp.com/biz/bella-bru-cafe-sacramento-3?hrid=GhFvoZ9y38rYixLt-Nwpgw",
+      "review_text": "Stopped in for coffee before we walked to see the lights at Rockmont Circle. Katherine greeted us and made our coffees. I was super excited to try the Cookie Butter Latte and it did not disappoint. Love Bella Bru!",
+      "draft_response": "Thank you, Pinky! We're so glad Katherine could warm you up with a Cookie Butter Latte before your Rockmont Circle walk. Hope to see you again soon!",
+      "escalated": false,
+      "notes": "Dec 23: new, unreplied. Draft for Joe."
+    }
+  ]
 }

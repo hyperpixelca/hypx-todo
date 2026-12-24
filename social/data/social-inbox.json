@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "updated_by": "Social Publisher",
-  "updated_at": "2026-12-23T08:59:28-08:00",
+  "updated_at": "2026-12-24T08:56:58-08:00",
   "items": [
     {
       "id": "sp-rhr-fbcom-blue-collar-video-guys-20261223",
@@ -52,6 +52,32 @@
       "received_at": "2026-12-22T12:00:00-08:00",
       "post": "El Dorado Hills bathroom",
       "link": "https://business.facebook.com/latest/inbox/facebook?asset_id=186116025108545&business_id=2196355177116373&mailbox_id=186116025108545&selected_item_id=2967573413629445&thread_type=FB_PAGE_POST",
+      "type": "comment",
+      "priority": "low_value",
+      "suggested_reply": ""
+    },
+    {
+      "id": "sp-smf-fbcom-fort-rock-brewing-20261223",
+      "client": "sactomofo",
+      "platform": "FB comment",
+      "from": "Fort Rock Brewing",
+      "summary": "Commented on the Dec 21 \"Every guest has a favorite\" catering post: \"Good food, cold beer and not having to agree on what everyone wants for dinner. That's a win in our book!\" Wed Dec 23, 9:50 AM. Was unread. No page reply or like yet.",
+      "received_at": "2026-12-23T09:50:00-08:00",
+      "post": "Every guest has a favorite (Dec 21)",
+      "link": "https://business.facebook.com/latest/inbox/facebook?asset_id=182329851801785&mailbox_id=182329851801785&selected_item_id=30146466281628080&thread_type=FB_PAGE_POST",
+      "type": "comment",
+      "priority": "needs_reply",
+      "suggested_reply": "We couldn't agree more! Catering with SactoMoFo means plenty of menu options, so everyone finds a favorite.\n\nThanks for the love, Fort Rock Brewing!"
+    },
+    {
+      "id": "sp-rhr-fbcom-long-island-blinds-20261223",
+      "client": "rhr",
+      "platform": "FB comment",
+      "from": "Long Island Blinds",
+      "summary": "Commented on the Dec 22 Fresh interiors post: \"A consistent design flow between the living room, dining area, and kitchen makes the entire home feel more spacious and connected.\" Wed Dec 23, 11:43 PM. Looks like a vendor or engagement-style comment, no question. No page reply or like.",
+      "received_at": "2026-12-23T23:43:00-08:00",
+      "post": "Fresh interiors (Dec 22)",
+      "link": "https://business.facebook.com/latest/inbox/facebook?asset_id=186116025108545&business_id=2196355177116373&mailbox_id=186116025108545&selected_item_id=2976695586050561&thread_type=FB_PAGE_POST",
       "type": "comment",
       "priority": "low_value",
       "suggested_reply": ""

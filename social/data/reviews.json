@@ -1,36 +1,7 @@
 {
   "schema_version": 1,
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "updated_by": "Reviews Bot",
-  "updated_at": "2026-12-24T08:52:00-08:00",
-  "items": [
-    {
-      "id": "rev-google-bella_carmichael-celeste-giuliano-2026-12-23",
-      "client": "bella_bru",
-      "location": "Carmichael",
-      "platform": "Google",
-      "stars": 5,
-      "reviewer": "Celeste Giuliano",
-      "date": "2026-12-23",
-      "link": "https://maps.app.goo.gl/R2DVeLdu541tQoKA7",
-      "review_text": "Rating only (Food 5, Service 5, Atmosphere 5)",
-      "draft_response": "Thank you for the 5 stars, Celeste! We're so glad you enjoyed the food, service, and atmosphere at Bella Bru Carmichael. Hope to see you again soon!",
-      "escalated": false,
-      "notes": "Dec 24: new, unreplied. Draft for Joe."
-    },
-    {
-      "id": "rev-yelp-bella_natomas-pinky-n-2026-12-21",
-      "client": "bella_bru",
-      "location": "Natomas",
-      "platform": "Yelp",
-      "stars": 5,
-      "reviewer": "Pinky N.",
-      "date": "2026-12-21",
-      "link": "https://www.yelp.com/biz/bella-bru-cafe-sacramento-3?hrid=GhFvoZ9y38rYixLt-Nwpgw",
-      "review_text": "Stopped in for coffee before we walked to see the lights at Rockmont Circle. Katherine greeted us and made our coffees. I was super excited to try the Cookie Butter Latte and it did not disappoint. Love Bella Bru!",
-      "draft_response": "Thank you, Pinky! We're so glad Katherine could warm you up with a Cookie Butter Latte before your Rockmont Circle walk. Hope to see you again soon!",
-      "escalated": false,
-      "notes": "Dec 24: still unreplied. Draft for Joe."
-    }
-  ]
+  "updated_at": "2026-12-25T08:48:00-08:00",
+  "items": []
 }

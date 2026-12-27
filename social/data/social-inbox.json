@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "date": "2026-12-25",
+  "date": "2026-12-27",
   "updated_by": "Social Publisher",
-  "updated_at": "2026-12-25T08:53:10-08:00",
+  "updated_at": "2026-12-27T12:48:00-08:00",
   "items": [
     {
       "id": "sp-smf-fbcom-fort-rock-brewing-20261224",
@@ -16,19 +16,6 @@
       "type": "comment",
       "priority": "needs_reply",
       "suggested_reply": "Love that! Sacramento's food truck scene is full of great local businesses, and we're glad to be part of it.\n\nThanks for the support, Fort Rock Brewing!"
-    },
-    {
-      "id": "sp-rhr-fbcom-long-island-blinds-20261224",
-      "client": "rhr",
-      "platform": "FB comment",
-      "from": "Long Island Blinds",
-      "summary": "Replied to the page's Thu Dec 24 12:56 PM reply on the Dec 22 Fresh interiors post with a tag of Remarkable Home Remodeling and a heart emoji, no other text. Thu Dec 24, 10:39 PM. No page reply or like after this reply.",
-      "received_at": "2026-12-24T22:39:00-08:00",
-      "post": "Fresh interiors (Dec 22)",
-      "link": "https://business.facebook.com/latest/inbox/facebook?asset_id=186116025108545&business_id=2196355177116373&mailbox_id=186116025108545&selected_item_id=2976695586050561&thread_type=FB_PAGE_POST",
-      "type": "comment",
-      "priority": "low_value",
-      "suggested_reply": ""
     }
   ]
 }

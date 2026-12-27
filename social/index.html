@@ -130,10 +130,9 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:0}
 const CLIENTS=[
  {key:"bella_bru",name:"Bella Bru Cafe",short:"Bella Bru",brand:{logo:"../logos/bellabru.png",h:34,logoBg:"#FFFFFF",primary:"#426B56",text:"#623A14",check:"#426B56",primaryDark:"#426B56",textDark:"#CEAC8C",checkDark:"#CEAC8C"}},
  {key:"east_lawn",name:"East Lawn",short:"East Lawn",brand:{logo:"../logos/eastlawn.png",h:30,logoBg:"#F5F0E4",primary:"#384920",text:"#384920",check:"#5A762B",primaryDark:"#5A762B",textDark:"#E8CA64",checkDark:"#E8CA64"}},
- {key:"sactomofo",name:"SactoMoFo",short:"SactoMoFo",brand:{logo:"../logos/sactomofo.png",h:32,logoBg:"#000000",primary:"#CA2923",text:"#CA2923",check:"#EF6723",primaryDark:"#EF6723",textDark:"#EF6723",checkDark:"#E8A119"}},
- {key:"rhr",name:"Remarkable Home Remodeling",short:"RHR",brand:{logo:"../logos/remarkable.png",h:26,logoBg:"#FFFFFF",primary:"#D4642C",text:"#112E36",check:"#D4642C",primaryDark:"#D4642C",textDark:"#D4642C",checkDark:"#D4642C"}}
+ {key:"sactomofo",name:"SactoMoFo",short:"SactoMoFo",brand:{logo:"../logos/sactomofo.png",h:32,logoBg:"#000000",primary:"#CA2923",text:"#CA2923",check:"#EF6723",primaryDark:"#EF6723",textDark:"#EF6723",checkDark:"#E8A119"}}
 ];
-const ALIAS={bellabru:"bella_bru",bellabrucafe:"bella_bru",eastlawn:"east_lawn",sactomofo:"sactomofo",rhr:"rhr",remarkablehomeremodeling:"rhr",remarkable:"rhr"};
+const ALIAS={bellabru:"bella_bru",bellabrucafe:"bella_bru",eastlawn:"east_lawn",sactomofo:"sactomofo"};
 const keyOf=c=>{const k=String(c||"").toLowerCase().replace(/[^a-z0-9]/g,"");return ALIAS[k]||null};
 const STATUSES=["Replied","Skip","Escalated to Jack"];
 const RSTATUSES=["Replied","Skip","Escalated to Jack","Edited review"];

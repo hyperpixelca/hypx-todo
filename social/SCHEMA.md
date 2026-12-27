@@ -36,7 +36,7 @@ The `state` branch file `social-state.json` is separate from the to-do list's `s
 
 ### Client values
 
-`bella_bru`, `east_lawn`, `sactomofo`, `rhr` (RHR = Remarkable Home Remodeling). The page also accepts "Bella Bru", "Bella Bru Cafe", "East Lawn", "SactoMoFo", "RHR", "Remarkable Home Remodeling". Items with any other client are not shown.
+`bella_bru`, `east_lawn`, `sactomofo`. The page also accepts "Bella Bru", "Bella Bru Cafe", "East Lawn", "SactoMoFo". Items with any other client are not shown.
 
 ### ID rules (important)
 

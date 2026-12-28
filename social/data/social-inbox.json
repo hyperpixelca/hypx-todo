@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "updated_by": "Social Publisher",
-  "updated_at": "2026-12-27T12:48:00-08:00",
+  "updated_at": "2026-12-28T09:01:23-08:00",
   "items": [
     {
       "id": "sp-smf-fbcom-fort-rock-brewing-20261224",
@@ -16,6 +16,32 @@
       "type": "comment",
       "priority": "needs_reply",
       "suggested_reply": "Love that! Sacramento's food truck scene is full of great local businesses, and we're glad to be part of it.\n\nThanks for the support, Fort Rock Brewing!"
+    },
+    {
+      "id": "sp-bb-igdm-derek-lam-20261226",
+      "client": "bella_bru",
+      "platform": "IG DM",
+      "from": "Derek L.",
+      "summary": "Follow-up paid collab pitch from Bobby on Derek L.'s team, Sat Dec 26, 11:55 AM, after the page's Thu Dec 24 1:10 PM reply asking what day works for Derek. Bobby suggested a video featuring menu items and quoted rates for one or two videos, and asked which day works best while Derek is in Sacramento/Stockton Dec 26-29. No page reply or reaction after this message.",
+      "received_at": "2026-12-26T11:55:00-08:00",
+      "post": "",
+      "link": "https://business.facebook.com/latest/inbox/all/?asset_id=184807715199&mailbox_id=184807715199&selected_item_id=340282366841710301244260050807620694421&thread_type=IG_MESSAGE",
+      "type": "dm",
+      "priority": "needs_reply",
+      "suggested_reply": "Hi Derek, thanks for following up and for sending the details.\n\nWe'll review the options and get back to you."
+    },
+    {
+      "id": "sp-smf-igdm-crafthouse-culture-20261228",
+      "client": "sactomofo",
+      "platform": "IG DM",
+      "from": "Crafthouse Culture Mobile Bar",
+      "summary": "Partnership pitch from Jesse with Crafthouse Culture Mobile Bar, Mon Dec 28, 7:09 AM. He described a hand-built four-tap trailer from El Dorado County, said he hosts Cameron Park Bike Night, and asked to promote together and work together on 2027 events as a preferred alcohol vendor and partner tap station. He asked if the team is open to a quick chat about planned dates. A second message in the thread could not be displayed in the web inbox. No page reply or reaction.",
+      "received_at": "2026-12-28T07:09:00-08:00",
+      "post": "",
+      "link": "https://business.facebook.com/latest/inbox/all/?asset_id=182329851801785&mailbox_id=182329851801785&selected_item_id=340282366841710301244259876430725396549&thread_type=IG_MESSAGE",
+      "type": "dm",
+      "priority": "needs_reply",
+      "suggested_reply": "Hi Jesse, thanks for reaching out and for sharing what Crafthouse Culture Mobile Bar offers.\n\nWe'll take a look and follow up about 2027 events."
     }
   ]
 }

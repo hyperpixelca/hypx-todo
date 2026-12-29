@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "updated_by": "Social Publisher",
-  "updated_at": "2026-12-28T09:01:23-08:00",
+  "updated_at": "2026-12-29T08:55:00-08:00",
   "items": [
     {
       "id": "sp-smf-fbcom-fort-rock-brewing-20261224",
@@ -22,13 +22,13 @@
       "client": "bella_bru",
       "platform": "IG DM",
       "from": "Derek L.",
-      "summary": "Follow-up paid collab pitch from Bobby on Derek L.'s team, Sat Dec 26, 11:55 AM, after the page's Thu Dec 24 1:10 PM reply asking what day works for Derek. Bobby suggested a video featuring menu items and quoted rates for one or two videos, and asked which day works best while Derek is in Sacramento/Stockton Dec 26-29. No page reply or reaction after this message.",
-      "received_at": "2026-12-26T11:55:00-08:00",
+      "summary": "New follow-up from Bobby on Derek L.'s team, Mon Dec 28, 10:59 AM, after the Sat Dec 26 message and the page's Thu Dec 24 1:10 PM reply asking what day works for Derek. Bobby wrote: \"Hey! Wanted to follow up since you asked about a day for Derek. He's in the Sacramento and Stockton area until the 29th, and we're happy to come to Carmichael or Natomas, whichever is easier for you guys. It'd be great to get that Nashville Spicy Chicken Sandwich on camera. Which day works best for you?\" No page reply or reaction after this message.",
+      "received_at": "2026-12-28T10:59:00-08:00",
       "post": "",
       "link": "https://business.facebook.com/latest/inbox/all/?asset_id=184807715199&mailbox_id=184807715199&selected_item_id=340282366841710301244260050807620694421&thread_type=IG_MESSAGE",
       "type": "dm",
       "priority": "needs_reply",
-      "suggested_reply": "Hi Derek, thanks for following up and for sending the details.\n\nWe'll review the options and get back to you."
+      "suggested_reply": "Hi Derek, thanks for following up and for offering Carmichael or Natomas.\n\nWe'll check the schedule and get back to you."
     },
     {
       "id": "sp-smf-igdm-crafthouse-culture-20261228",
@@ -42,6 +42,45 @@
       "type": "dm",
       "priority": "needs_reply",
       "suggested_reply": "Hi Jesse, thanks for reaching out and for sharing what Crafthouse Culture Mobile Bar offers.\n\nWe'll take a look and follow up about 2027 events."
+    },
+    {
+      "id": "sp-bb-igdm-jal-ca-20261228",
+      "client": "bella_bru",
+      "platform": "IG DM",
+      "from": "JAL| CA",
+      "summary": "Story mention: JAL| CA (@joannasa.io) mentioned Bella Bru in their Instagram story on Mon Dec 28, 12:09 PM. The thread only says \"Mentioned you in their story\"; no story media or text is displayed. No page reply or reaction.",
+      "received_at": "2026-12-28T12:09:00-08:00",
+      "post": "",
+      "link": "https://business.facebook.com/latest/inbox/all/?asset_id=184807715199&business_id=1721229857944824&mailbox_id=184807715199&selected_item_id=340282366841710301244259672697038850922&thread_type=IG_MESSAGE",
+      "type": "story_mention",
+      "priority": "fyi",
+      "suggested_reply": "Thank you for mentioning Bella Bru in your story!"
+    },
+    {
+      "id": "sp-bb-igdm-rishika-kongara-20261228",
+      "client": "bella_bru",
+      "platform": "IG DM",
+      "from": "Rishika K.",
+      "summary": "Cold sales pitch, bold and unread: Rishika K. wrote Mon Dec 28, 12:00 PM that she is a local high school student launching a social media management business. She proposed Instagram and TikTok content, including menu items, behind-the-scenes videos, seasonal specials and Reels, and offered a complimentary promotional video or personalized social media strategy with no commitment. No page reply or reaction.",
+      "received_at": "2026-12-28T12:00:00-08:00",
+      "post": "",
+      "link": "https://business.facebook.com/latest/inbox/all/?asset_id=184807715199&business_id=1721229857944824&mailbox_id=184807715199&selected_item_id=340282366841710301244288385598405626292&thread_type=IG_MESSAGE",
+      "type": "dm",
+      "priority": "low_value",
+      "suggested_reply": ""
+    },
+    {
+      "id": "sp-el-igcom-jess-red-mom-replies-20261228",
+      "client": "east_lawn",
+      "platform": "IG comment",
+      "from": "Jessica H. (jess_red_mom)",
+      "summary": "Jessica Harston's personal account, jess_red_mom, replied to 10 earlier comments on the Dec 16 lecture post, Mon Dec 28, about 7-8 PM. The replies are thank-yous, including \"thank you my friend!!\" and \"we have a pretty amazing team!!\". These are her own replies, not new customer questions. The East Lawn page has not replied to or liked these replies.",
+      "received_at": "2026-12-28T19:30:00-08:00",
+      "post": "Every family brings their own culture (Dec 16 lecture)",
+      "link": "https://business.facebook.com/latest/inbox/instagram?asset_id=107192355997322&mailbox_id=107192355997322&selected_item_id=29497697793186722&thread_type=INSTAGRAM_POST",
+      "type": "comment",
+      "priority": "low_value",
+      "suggested_reply": ""
     }
   ]
 }

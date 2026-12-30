@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "updated_by": "Reviews Bot",
-  "updated_at": "2026-12-29T08:47:05-08:00",
+  "updated_at": "2026-12-30T09:10:00-08:00",
   "items": [
     {
       "id": "rev-yelp-bella_carmichael-debbie-m-2026-12-28",
@@ -16,7 +16,21 @@
       "review_text": "Praised the variety, service and reasonable prices; a bit noisy but would return.",
       "draft_response": "Thank you, Debbie! We're so glad you enjoyed the variety on our menu, our service, and our prices. We hope to see you again soon!",
       "escalated": false,
-      "notes": "Dec 29: new, unreplied. Draft for Joe."
+      "notes": "Dec 29: new, unreplied. Draft for Joe. Dec 30: still no owner reply on Yelp."
+    },
+    {
+      "id": "rev-google-bella_natomas-beto-ortiz-2026-12-29",
+      "client": "bella_bru",
+      "location": "Natomas",
+      "platform": "Google",
+      "stars": 5,
+      "reviewer": "Beto Ortiz",
+      "date": "2026-12-29",
+      "link": "https://share.google/CJ37ZE6FyMvKZ1WU4",
+      "review_text": "Hosted a 26-person reservation; praised the food and the host and recommended the cafe.",
+      "draft_response": "Thank you, Beto! We loved hosting your group of 26 and we're so glad you enjoyed the food and our host. We hope to see you all again soon!",
+      "escalated": false,
+      "notes": "Dec 30: new (posted about 10 hours before scan), unreplied. Draft for Joe."
     }
   ]
 }

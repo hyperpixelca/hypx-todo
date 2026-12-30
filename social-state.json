@@ -481,13 +481,19 @@
    }
   },
   "sp-smf-fbcom-fort-rock-brewing-20261224": {
-   "notes": {
-    "v": "",
-    "at": "2026-12-30T18:15:09.110Z"
-   },
    "done": {
     "v": true,
     "at": "2026-12-30T18:15:24.821Z"
+   },
+   "notes": {
+    "v": "",
+    "at": "2026-12-30T18:15:09.110Z"
+   }
+  },
+  "sp-smf-igdm-crafthouse-culture-20261228": {
+   "done": {
+    "v": true,
+    "at": "2026-12-30T18:16:46.668Z"
    }
   }
  }

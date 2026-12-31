@@ -1,36 +1,36 @@
 {
   "schema_version": 1,
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "updated_by": "Reviews Bot",
-  "updated_at": "2026-12-30T09:10:00-08:00",
+  "updated_at": "2026-12-31T08:50:00-08:00",
   "items": [
     {
-      "id": "rev-yelp-bella_carmichael-debbie-m-2026-12-28",
-      "client": "bella_bru",
-      "location": "Carmichael",
-      "platform": "Yelp",
-      "stars": 5,
-      "reviewer": "Debbie M.",
-      "date": "2026-12-28",
-      "link": "https://www.yelp.com/biz/bella-bru-cafe-carmichael?hrid=VO9saBFxTYt-V_jrulqC7g",
-      "review_text": "Praised the variety, service and reasonable prices; a bit noisy but would return.",
-      "draft_response": "Thank you, Debbie! We're so glad you enjoyed the variety on our menu, our service, and our prices. We hope to see you again soon!",
-      "escalated": false,
-      "notes": "Dec 29: new, unreplied. Draft for Joe. Dec 30: still no owner reply on Yelp."
-    },
-    {
-      "id": "rev-google-bella_natomas-beto-ortiz-2026-12-29",
-      "client": "bella_bru",
-      "location": "Natomas",
+      "id": "rev-google-eastlawn_elk-celia-sullivan-2026-12-30",
+      "client": "east_lawn",
+      "location": "Elk Grove",
       "platform": "Google",
       "stars": 5,
-      "reviewer": "Beto Ortiz",
-      "date": "2026-12-29",
-      "link": "https://share.google/CJ37ZE6FyMvKZ1WU4",
-      "review_text": "Hosted a 26-person reservation; praised the food and the host and recommended the cafe.",
-      "draft_response": "Thank you, Beto! We loved hosting your group of 26 and we're so glad you enjoyed the food and our host. We hope to see you all again soon!",
+      "reviewer": "Celia Sullivan",
+      "date": "2026-12-30",
+      "link": "https://share.google/eHPYeBRxcNAYEYKTl",
+      "review_text": "Praised the lovely service for her sister.",
+      "draft_response": "Thank you, Celia. It was an honor to care for your sister and your family. We are grateful for your kind words and are here for you whenever you need us.",
       "escalated": false,
-      "notes": "Dec 30: new (posted about 10 hours before scan), unreplied. Draft for Joe."
+      "notes": "Dec 31: new (about a day old), unreplied. Draft for Joe."
+    },
+    {
+      "id": "rev-yelp-eastlawn_greenback-shing-v-2026-12-31",
+      "client": "east_lawn",
+      "location": "Greenback",
+      "platform": "Yelp",
+      "stars": 5,
+      "reviewer": "Shing V.",
+      "date": "2026-12-31",
+      "link": "https://www.yelp.com/biz/east-lawn-cemeteries-funeral-homes-cremation-preplanning-sacramento-4?hrid=FPGmuivnFKcSRVgBx7cbXw",
+      "review_text": "Praised Christian Ang for patiently researching and explaining a family contract.",
+      "draft_response": "Thank you, Shing. We are so glad Christian could take the time to look into your family's contract and walk you through it. We will be sure to share your kind words with him, and we are always here if you have more questions.",
+      "escalated": false,
+      "notes": "Dec 31: new, unreplied. Draft for Joe."
     }
   ]
 }

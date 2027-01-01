@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "updated_by": "Reviews Bot",
-  "updated_at": "2026-12-31T08:50:00-08:00",
+  "updated_at": "2027-01-01T08:45:00-08:00",
   "items": [
     {
       "id": "rev-google-eastlawn_elk-celia-sullivan-2026-12-30",
@@ -16,7 +16,7 @@
       "review_text": "Praised the lovely service for her sister.",
       "draft_response": "Thank you, Celia. It was an honor to care for your sister and your family. We are grateful for your kind words and are here for you whenever you need us.",
       "escalated": false,
-      "notes": "Dec 31: new (about a day old), unreplied. Draft for Joe."
+      "notes": "Dec 31: new, unreplied. Jan 1: still unreplied. Draft for Joe."
     },
     {
       "id": "rev-yelp-eastlawn_greenback-shing-v-2026-12-31",
@@ -30,7 +30,21 @@
       "review_text": "Praised Christian Ang for patiently researching and explaining a family contract.",
       "draft_response": "Thank you, Shing. We are so glad Christian could take the time to look into your family's contract and walk you through it. We will be sure to share your kind words with him, and we are always here if you have more questions.",
       "escalated": false,
-      "notes": "Dec 31: new, unreplied. Draft for Joe."
+      "notes": "Dec 31: new, unreplied. Jan 1: still unreplied. Draft for Joe."
+    },
+    {
+      "id": "rev-yelp-bella_natomas-sheri-l-2026-12-31",
+      "client": "bella_bru",
+      "location": "Natomas",
+      "platform": "Yelp",
+      "stars": 5,
+      "reviewer": "Sheri L.",
+      "date": "2026-12-31",
+      "link": "https://www.yelp.com/biz/bella-bru-cafe-sacramento-3?hrid=q9MRq0cdyNwSFK6OB-Mo-g",
+      "review_text": "Regular breakfast guest who loved dinner too, especially the steak and shishito peppers.",
+      "draft_response": "Thank you, Sheri! We love seeing you for breakfast, and we're so happy dinner was a hit too. That steak and the shishito peppers are favorites here. See you again soon!",
+      "escalated": false,
+      "notes": "Jan 1: new (Dec 31), unreplied. Draft for Joe."
     }
   ]
 }
